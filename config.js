@@ -3,7 +3,7 @@ window.CONFIG = {
   name: "Hitesh Agrawal",
   role: "Websites, 3D & AI for brands",
   email: "linklabs.studio@gmail.com",      // apna personal email daalna ho to yahan badlo
-  whatsapp: "",                             // e.g. "919876543210" (country code ke saath, + ke bina). Khaali = WhatsApp button chhupa rahega
+  whatsapp: "917900440221",                 // e.g. "919876543210" (country code ke saath, + ke bina). Khaali = WhatsApp button chhupa rahega
   availability: "Booking new projects for December 2026",
   timezone: "Asia/Kolkata",
 
