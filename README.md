@@ -1,5 +1,7 @@
 # Hitesh Agrawal — Portfolio (v2)
 
+Live: https://hiteshagrawal-dev.github.io/ (GitHub Pages, `main` branch par push karte hi update ho jaati hai)
+
 Meri personal portfolio website. Naya design: neela (blue) + navy + halka pink, ek hi font (Archivo) jiska naam scroll aur load par chauda/patla hota hai.
 
 ## Isme kya hai
