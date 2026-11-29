@@ -1,45 +1,39 @@
 // ================= Settings: yahan apni details badlo =================
+// Naya project add karna ho: work list mein ek aur { } block copy karke badlo.
+// img/s-<id>.webp = lambi screenshot (960px chaudi), frames = usme kitni screen-height hain.
+// img/c-<id>.webp = upar wali photo (hero deck ke liye).
 window.CONFIG = {
   name: "Hitesh Agrawal",
-  role: "Websites, 3D & AI for brands",
-  email: "linklabs.studio@gmail.com",      // apna personal email daalna ho to yahan badlo
-  whatsapp: "917900440221",                 // e.g. "919876543210" (country code ke saath, + ke bina). Khaali = WhatsApp button chhupa rahega
-  availability: "Booking new projects for December 2026",
+  email: "linklabs.studio@gmail.com",       // apna personal email ho to yahan badlo
+  whatsapp: "917900440221",                  // country code ke saath, + ke bina
+  availability: "Taking new projects for December 2026",
   timezone: "Asia/Kolkata",
+  team: { name: "LinkLabs", url: "https://linklabweb.vercel.app" },
 
-  // Selected work: the 3D laptop shows these, one by one, as you scroll
   work: [
-    { id: "velvet", name: "Velvet Crumbs", kind: "B2B bakery brand · Hong Kong & Macau", url: "https://timely-elf-a1ca9e.netlify.app",
-      line: "An editorial site for a premium viennoiserie supplier: collections, partner enquiries and a calm, luxury feel built for chefs.",
-      tags: ["Editorial", "B2B", "Animation"], img: "img/velvet.webp", phone: null, accent: "#C9A86A" },
-    { id: "roamie", name: "Roamie", kind: "AI travel planner", url: "https://roamie-three.vercel.app",
+    { id: "kyte", name: "Kyte", kind: "Fintech app, United States", url: "https://kytepayments.com", frames: 4,
+      line: "Every credit card, one due date. I designed and built the site end to end for a US team, from the first sketch to the backend.",
+      tags: ["Design", "Frontend", "Backend"] },
+    { id: "lex", name: "Lex Interface", kind: "Law firm, India", url: "https://lex-website-tawny.vercel.app", frames: 4,
+      line: "A calm, confident site for a new-generation Indian law firm, with practice areas, the team and a simple way to reach them.",
+      tags: ["Legal", "Corporate", "Responsive"] },
+    { id: "adeel", name: "Adeel", kind: "Property advisor, Dubai", url: "https://adeel-property-preview.vercel.app", frames: 6,
+      line: "A personal site concept for a Dubai property advisor. Buyers build a short property brief and compare off-plan, ready and commercial options.",
+      tags: ["Real estate", "Lead capture", "Video"], note: "Concept" },
+    { id: "porsche", name: "Porsche Lab", kind: "Interactive history", url: "https://everymatrix-porchelab.netlify.app", frames: 6,
+      line: "The story of Porsche told as you scroll, from the first sketches to cars you can turn around in 3D.",
+      tags: ["3D", "Storytelling", "Animation"], note: "Fan concept, not affiliated with Porsche" },
+    { id: "velvet", name: "Velvet Crumbs", kind: "B2B bakery, Hong Kong and Macau", url: "https://timely-elf-a1ca9e.netlify.app", frames: 2,
+      line: "An editorial site for a premium viennoiserie supplier, with collections and partner enquiries written for chefs and hotels.",
+      tags: ["Editorial", "B2B", "Animation"], team: true },
+    { id: "roamie", name: "Roamie", kind: "AI travel planner", url: "https://roamie-three.vercel.app", frames: 1,
       line: "An AI product that plans complete trips across flights, trains and cruises, with a cinematic video landing page.",
-      tags: ["AI product", "Web app", "Video"], img: "img/roamie.webp", phone: null, accent: "#FF6B35" },
-    { id: "avlune", name: "Avlune", kind: "D2C fashion store", url: "https://avlune-fashion-store.netlify.app",
-      line: "A moody storefront with a styling studio, so shoppers can style a look before they buy.",
-      tags: ["E-commerce", "D2C", "Styling studio"], img: "img/avlune.webp", phone: null, accent: "#B9A2F2" },
-    { id: "zentr", name: "Zentr", kind: "SaaS for Instagram sellers", url: "https://zentr.onrender.com",
-      line: "Orders, not DMs: a structured catalog, instant checkout and real-time tracking in one link.",
-      tags: ["SaaS", "Dashboard", "Checkout"], img: "img/zentr.webp", phone: null, accent: "#2DD4BF", note: "Free server, may take ~30s to wake up" },
-    { id: "watch", name: "Luxury watch retailer", kind: "Concept · Dubai", url: "",
-      line: "A 3D skeleton watch that comes apart layer by layer as you scroll, explaining a 60-point authentication. Plus a 10x loupe, true-size view and Arabic.",
-      tags: ["3D / WebGL", "Concept", "Arabic"], img: "img/watch.webp", phone: "img/p-watch.webp", accent: "#E7CF9C", note: "Private concept, preview on request" },
-    { id: "parch", name: "P-ARCH", kind: "Architecture studio", url: "https://p-arch-sigma.vercel.app",
-      line: "A live 3D carousel of residential, salon, gym and tower projects.",
-      tags: ["3D / WebGL", "React"], img: "img/parch.webp", phone: null, accent: "#E07A5F" }
-  ],
-
-  // Built for real small businesses abroad (sample sites with one special feature each)
-  demos: [
-    { name: "MUN Nail & Beauty Spa", place: "Limerick, Ireland", url: "https://mun-nails-limerick.netlify.app", img: "img/p-mun.webp",
-      feature: "Try your nails before you book", what: "The same real hand in 16 looks. Scroll paints the nails; tap a look and send it to the salon on WhatsApp." },
-    { name: "C'est la Vie", place: "Galway, Ireland", url: "https://cestlavie-galway.netlify.app", img: "img/p-cestlavie.webp",
-      feature: "Say it like a local", what: "Tap a pastry to hear its French name, then reserve croissants for a time slot over WhatsApp." },
-    { name: "Brainz@Work", place: "Singapore", url: "https://brainzatwork-sg.netlify.app", img: "img/p-brainz.webp",
-      feature: "F9 to A1, on scroll", what: "A tuition centre site where the grade climbs as you scroll, with a live class scoreboard." },
-    { name: "You Knead Me", place: "Singapore", url: "https://youkneadme-sg.netlify.app", img: "img/p-youkneadme.webp",
-      feature: "Pick your sourness", what: "A home bakery where a slider changes the loaf, plus a bread club sign-up." },
-    { name: "Zan Learning Studio", place: "Singapore", url: "https://zanlearningstudio.netlify.app", img: "img/p-zan.webp",
-      feature: "Grade goal ladder", what: "Parents set the current and goal grade and see real review stories that match." }
+      tags: ["AI product", "Web app", "Video"], team: true },
+    { id: "avlune", name: "Avlune", kind: "Fashion store", url: "https://avlune-fashion-store.netlify.app", frames: 5,
+      line: "A moody storefront with a styling studio, so shoppers can put a look together before they buy.",
+      tags: ["E-commerce", "D2C", "Styling studio"], team: true },
+    { id: "parch", name: "P-ARCH", kind: "Architecture studio", url: "https://p-arch-sigma.vercel.app", frames: 1,
+      line: "A live 3D carousel of villas, salons, gyms and towers that visitors can spin through.",
+      tags: ["3D", "React", "Portfolio"], team: true }
   ]
 };
