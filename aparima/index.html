@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2B1D14">
+<title>Sail Fiji on Aparima | Concept preview for Big Blue Fiji</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GqsWfEjHm73zbHa7lGbVXfv95jxypKuCtjd6kntjIRA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://marine-api.open-meteo.com https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preload" href="fonts/clash-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hero-poster.webp" as="image">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232B1D14%27/%3E%3Cpath d=%27M6 24 16 8l10 16Z%27 fill=%27%23A8452A%27/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the trip planner</a>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="Big Blue Fiji, back to top">Big Blue Fiji</a><span class="concept">Concept preview</span>
+  <nav aria-label="Sections">
+    <a href="#boat">The boat</a><a href="#plan">Plan a trip</a><a href="#weather">This week</a><a href="#ask">Ask</a>
+  </nav>
+  <a class="btn btn-rust" href="#book">Book</a>
+</header>
+
+<main id="top">
+  <!-- HERO: asli catamaran ka drone video -->
+  <section class="hero" aria-labelledby="heroT">
+    <video id="heroVid" class="hero-media" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.webp" aria-hidden="true">
+      <source src="media/hero-1080.mp4" type="video/mp4" media="(min-width: 900px)">
+      <source src="media/hero-720.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <h1 id="heroT">Sail Fiji on Aparima</h1>
+      <p>A Lagoon 440 catamaran with a local skipper and crew. Day cruises and 3 to 7 night trips from Denarau, through the Mamanuca and Yasawa islands.</p>
+      <div class="cta"><a class="btn btn-rust" href="#plan">Plan your trip</a><a class="btn btn-line" href="#ask">Ask the skipper</a></div>
+    </div>
+    <div class="hero-side">
+      <p class="live" id="live" aria-live="polite">Loading live sea data…</p>
+      <button type="button" class="vid-btn" id="vidBtn" aria-pressed="false">Pause video</button>
+    </div>
+  </section>
+
+  <div class="masi" aria-hidden="true"></div>
+
+  <!-- INTRO -->
+  <section class="sec intro" aria-label="About the trips">
+    <div class="wrap intro-grid">
+      <p class="statement">Your own catamaran, a crew who grew up on these reefs, and the beaches, villages and lagoons of western Fiji.</p>
+      <dl class="keyfacts">
+        <div><dt>Guests overnight</dt><dd>Up to 6</dd></div>
+        <div><dt>Trips</dt><dd>Day to 7 nights</dd></div>
+        <div><dt>Leaves from</dt><dd>Denarau Marina</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- DAYS OUT HERE: photos -->
+  <section class="days" aria-labelledby="daysT">
+    <h2 id="daysT" class="sr">A day on board</h2>
+    <figure class="d1"><img src="media/dive-1600.webp" srcset="media/dive-800.webp 800w, media/dive-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" alt="A freediver swimming over a coral reef in clear blue water" loading="lazy" width="1600" height="1067"><figcaption>Morning: snorkel and dive the reef straight off the back of the boat</figcaption></figure>
+    <figure class="d2"><img src="media/yasawa-beach-1600.webp" srcset="media/yasawa-beach-800.webp 800w, media/yasawa-beach-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 42vw" alt="Empty golden beach in the Yasawa Islands at sunset, a small boat at anchor" loading="lazy" width="1600" height="1067"><figcaption>Afternoon: a beach in the Yasawas with nobody else on it</figcaption></figure>
+    <figure class="d3"><img src="media/sunset-aboard-1600.webp" srcset="media/sunset-aboard-800.webp 800w, media/sunset-aboard-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 42vw" alt="A guest with a drink on deck watching the sun set over the sea" loading="lazy" width="1600" height="1067"><figcaption>Evening: drinks on deck as the sun goes down</figcaption></figure>
+  </section>
+
+  <!-- BOAT TOUR (photos) -->
+  <section class="sec boat" id="boat" aria-labelledby="boatT">
+    <div class="wrap">
+      <div class="head"><h2 id="boatT">Look around the boat</h2><p class="lead">Pick a part of the boat on the plan or the tabs to see what it's like on board.</p></div>
+      <div class="tour">
+        <div class="tour-photo">
+          <img id="tourImg" src="media/deck-1600.webp" alt="" width="1600" height="1067">
+          <p class="tour-note">Photos of a similar catamaran for this preview. Aparima's own photos go here.</p>
+        </div>
+        <div class="tour-side">
+          <div class="tabs" id="zoneTabs" role="tablist" aria-label="Areas of the boat">
+            <button type="button" role="tab" data-z="deck" aria-controls="zonePanel">Deck</button>
+            <button type="button" role="tab" data-z="saloon" aria-controls="zonePanel">Saloon</button>
+            <button type="button" role="tab" data-z="cabins" aria-controls="zonePanel">Cabins</button>
+            <button type="button" role="tab" data-z="tramp" aria-controls="zonePanel">Trampoline</button>
+          </div>
+          <div class="zone-card" id="zonePanel" role="tabpanel" aria-live="polite">
+            <h3 id="zoneT"></h3>
+            <p id="zoneP"></p>
+            <ul id="zoneF" class="facts"></ul>
+          </div>
+          <svg id="deckplan" viewBox="0 0 360 730" role="group" aria-label="Deck plan of a Lagoon 440. Tap an area to see it.">
+            <defs><pattern id="net" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10M0 0H10" stroke="currentColor" stroke-width="1" opacity=".55"/></pattern></defs>
+            <g class="hull">
+              <path d="M75 30C100 70 112 150 112 260V690q0 10-10 10H48q-10 0-10-10V260C38 150 50 70 75 30Z"/>
+              <path d="M285 30C310 70 322 150 322 260V690q0 10-10 10H258q-10 0-10-10V260C248 150 260 70 285 30Z"/>
+            </g>
+            <g class="zone" data-z="tramp" tabindex="0" role="button" aria-label="Trampoline"><rect x="112" y="150" width="136" height="128" class="area"/><rect x="112" y="150" width="136" height="128" fill="url(#net)" class="netfill"/></g>
+            <g class="zone" data-z="saloon" tabindex="0" role="button" aria-label="Saloon and galley"><rect x="104" y="286" width="152" height="176" rx="20" class="area"/></g>
+            <g class="zone" data-z="deck" tabindex="0" role="button" aria-label="Cockpit and flybridge"><rect x="104" y="470" width="152" height="170" rx="10" class="area"/><rect x="140" y="520" width="80" height="44" rx="14" class="detail"/></g>
+            <g class="zone" data-z="cabins" tabindex="0" role="button" aria-label="Guest cabins">
+              <rect x="46" y="190" width="58" height="112" rx="10" class="area"/><rect x="256" y="190" width="58" height="112" rx="10" class="area"/>
+              <rect x="46" y="500" width="58" height="134" rx="10" class="area"/><rect x="256" y="500" width="58" height="134" rx="10" class="area"/>
+            </g>
+            <circle cx="180" cy="290" r="6" class="mast"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANNER -->
+  <section class="sec plan" id="plan" aria-labelledby="planT">
+    <div class="wrap">
+      <div class="head"><h2 id="planT">Plan your trip</h2><p class="lead">Choose how long, who's coming and what you love. Your route appears on a satellite map of the islands, and you can pick a start day.</p></div>
+      <div class="plan-grid">
+        <div class="controls">
+          <fieldset><legend>How long?</legend><div class="seg" id="len">
+            <button type="button" data-v="0">Day cruise</button><button type="button" data-v="3">3 nights</button><button type="button" data-v="5">5 nights</button><button type="button" data-v="7">7 nights</button></div></fieldset>
+          <fieldset><legend>Guests</legend><div class="step"><button type="button" id="gMinus" aria-label="Fewer guests">−</button><output id="gOut" aria-live="polite">2</output><button type="button" id="gPlus" aria-label="More guests">+</button></div><p class="hint" id="gNote"></p></fieldset>
+          <fieldset><legend>What do you want to do?</legend><div class="chips" id="likes">
+            <button type="button" data-v="snorkel">Snorkel</button><button type="button" data-v="dive">Dive</button><button type="button" data-v="beach">Beaches</button><button type="button" data-v="village">Village visit</button><button type="button" data-v="surf">Surf</button><button type="button" data-v="fish">Fishing</button><button type="button" data-v="spear">Spearfishing</button><button type="button" data-v="hike">Island hikes</button></div></fieldset>
+          <fieldset><legend>When?</legend>
+            <div class="cal-head"><button type="button" id="calPrev" aria-label="Previous month">‹</button><b id="calMonth"></b><button type="button" id="calNext" aria-label="Next month">›</button></div>
+            <div class="cal" id="cal"></div>
+            <p class="hint cal-key"><span class="k free"></span>Free <span class="k booked"></span>Booked <span class="k sel"></span>Your trip</p>
+            <p class="picked" id="pickDates"></p>
+            <p class="hint">Sample availability for this preview. The live calendar follows real bookings.</p>
+          </fieldset>
+        </div>
+        <div class="result">
+          <div class="route-view">
+            <canvas id="route3d" aria-label="3D satellite view of your planned route through the Fiji islands"></canvas>
+            <div id="routeLabels" class="route-labels" aria-hidden="true"></div>
+          </div>
+          <div class="itin">
+            <div class="itin-head"><h3 id="iTitle"></h3><span id="iNm"></span></div>
+            <ol id="iDays"></ol>
+            <a class="btn btn-rust" href="#book">Send this plan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEATHER -->
+  <section class="sec weather" id="weather" aria-labelledby="wxT">
+    <div class="wrap">
+      <div class="head"><h2 id="wxT">The best days this week</h2><p class="lead">Live marine forecast for the reefs we sail. Handy for choosing a day cruise, or deciding which day to surf.</p></div>
+      <p class="best" id="bestLine"></p>
+      <ol class="week" id="week"><li class="muted">Loading the forecast…</li></ol>
+      <p class="src">Forecast: Open-Meteo marine and weather models. Waves near Malolo, reef swell at Cloudbreak, wind at Denarau.</p>
+    </div>
+  </section>
+
+  <!-- ASK -->
+  <section class="sec ask" id="ask" aria-labelledby="askT">
+    <div class="wrap ask-grid">
+      <div>
+        <h2 id="askT">Ask the skipper</h2>
+        <p class="lead">Questions about kids, food, diving or the weather? Ask here any time. Anything it can't answer goes straight to the skipper on WhatsApp.</p>
+        <div class="sugg" id="chatSugg">
+          <button type="button">Is it good for kids?</button><button type="button">What food is included?</button><button type="button">When can we see mantas?</button><button type="button">How's the weather this week?</button><button type="button">How much does it cost?</button>
+        </div>
+      </div>
+      <div class="chat">
+        <div class="chat-top"><span class="dot" aria-hidden="true"></span>Aparima concierge</div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form"><label class="sr" for="chatIn">Your question</label><input id="chatIn" maxlength="300" autocomplete="off" placeholder="Type a question"><button class="btn btn-rust" type="submit">Ask</button></form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="sec onboard" id="onboard" aria-labelledby="obT">
+    <div class="wrap">
+      <div class="head"><h2 id="obT">Trips people love</h2><p class="lead">Start from one of these and change anything in the planner.</p></div>
+      <ul class="packs">
+        <li><img src="media/kuata-800.webp" alt="Palm trees and a calm beach on Kuata Island, Fiji" loading="lazy" width="800" height="533"><h3>Family islands</h3><p>3 nights of calm anchorages, easy snorkels, beaches and a village visit.</p><button type="button" class="btn btn-line-dark" data-pack="3|snorkel,beach,village" data-guests="4">Plan this trip</button></li>
+        <li><img src="media/couple-800.webp" alt="A couple sitting on the bow of a boat at sunset" loading="lazy" width="800" height="533"><h3>Honeymoon</h3><p>5 nights, quiet bays, the Cast Away island and sunsets on deck.</p><button type="button" class="btn btn-line-dark" data-pack="5|beach,snorkel,hike" data-guests="2">Plan this trip</button></li>
+        <li><img src="media/surf-800.webp" alt="Surfers riding a long reef wave seen from above" loading="lazy" width="800" height="533"><h3>Surf and fish</h3><p>3 nights between Cloudbreak, the outer reefs and blue-water trolling.</p><button type="button" class="btn btn-line-dark" data-pack="3|surf,fish,spear" data-guests="4">Plan this trip</button></li>
+        <li><img src="media/snorkel-800.webp" alt="A snorkeller floating over a shallow turquoise coral reef" loading="lazy" width="800" height="533"><h3>Mantas and the Blue Lagoon</h3><p>7 nights all the way north to the manta passage and the caves.</p><button type="button" class="btn btn-line-dark" data-pack="7|dive,snorkel,beach" data-guests="4">Plan this trip</button></li>
+      </ul>
+      <div class="incl">
+        <h3>Every trip includes</h3>
+        <ul>
+          <li>All meals cooked on board</li><li>Water, soft drinks, coffee and tea</li><li>Snorkel and fishing gear</li><li>Paddleboards and a kayak</li><li>Skipper and local crew</li><li>Dives arranged on request</li>
+        </ul>
+      </div>
+      <p class="proof">Rated 5.0 by guests on Tripadvisor. <a href="https://www.tripadvisor.com/Search?q=Big%20Blue%20Fiji" target="_blank" rel="noopener noreferrer">Read the reviews</a></p>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section class="sec book" id="book" aria-labelledby="bookT">
+    <div class="wrap book-grid">
+      <div>
+        <h2 id="bookT">Send your plan</h2>
+        <p class="lead">Your trip from the planner is added for you. It opens in WhatsApp, ready to send. The skipper replies with availability and an exact quote.</p>
+        <dl class="summary">
+          <div><dt>Trip</dt><dd id="sumTrip"></dd></div>
+          <div><dt>Dates</dt><dd id="sumDates"></dd></div>
+          <div><dt>Interests</dt><dd id="sumLikes"></dd></div>
+          <div><dt>Price</dt><dd>Exact quote from the skipper</dd></div>
+        </dl>
+      </div>
+      <form id="f" class="book-form" novalidate>
+        <label>Your name<input name="name" maxlength="80" required autocomplete="name"></label>
+        <label>Anything else?<textarea name="msg" rows="4" maxlength="500" placeholder="Celebrating something? Diet needs? Surf level?"></textarea></label>
+        <p class="err" id="fErr" role="alert"></p>
+        <button class="btn btn-rust" type="submit">Send plan on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="masi" aria-hidden="true"></div>
+  <p>Concept preview made for Big Blue Fiji by Hitesh Agrawal. Not the official website. Sample calendar, no real bookings. Video and photos from Pexels show similar boats and Fiji scenery, not Aparima. Satellite map: Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0). Seafloor and terrain: Mapzen Terrarium via AWS Open Data. Stop locations are approximate.</p>
+</footer>
+
+<script type="module" src="site.js"></script>
+</body>
+</html>
