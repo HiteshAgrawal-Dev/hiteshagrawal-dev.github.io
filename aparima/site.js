@@ -1,7 +1,11 @@
 // Big Blue Fiji v3 (concept): boat explorer, trip planner + calendar, 7 din ka forecast,
 // "Ask the skipper" chat, packages aur WhatsApp booking.
 // Prices aur asli availability Big Blue Fiji khud daalega; demo mein sample data hai.
-import { setRoute } from "./map.js";
+// 3D map (three.js ~1.3 MB) sirf tab load ho jab planner paas aaye; baaki site turant chale
+let mapMod = null, lastRoute = null;
+function setRoute(r) { lastRoute = r; if (mapMod) mapMod.setRoute(r); }
+const loadMap = () => { if (loadMap.done) return; loadMap.done = true; import("./map.js").then(m => { mapMod = m; if (lastRoute) m.setRoute(lastRoute); }).catch(() => {}); };
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { loadMap(); o.disconnect(); } }, { rootMargin: "900px 0px" }).observe(document.getElementById("route3d"));
 
 const WA = "6797725679";
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
