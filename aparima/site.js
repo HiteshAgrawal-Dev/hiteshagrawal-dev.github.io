@@ -28,7 +28,7 @@ const ZONES = {
   tramp: { img: "trampoline", alt: "Close-up of the rope netting of a catamaran trampoline", t: "Trampoline", p: "The nets between the two bows. Lie in the sun, watch for dolphins on the way out, and jump straight into the lagoon at anchor.", f: ["Sunbathing", "Dolphin watching", "Jump in at anchor"] }
 };
 // photos pehle se load kar lo taaki tab badalte hi turant dikhe
-Object.values(ZONES).forEach(z => { const i = new Image(); i.src = `media/${z.img}-1600.webp`; });
+addEventListener("load", () => Object.values(ZONES).forEach(z => { const i = new Image(); i.src = `media/${z.img}-${innerWidth < 900 ? 800 : 1600}.webp`; }), { once: true });
 const tourImg = $("#tourImg");
 function showZone(k) {
   const z = ZONES[k];
