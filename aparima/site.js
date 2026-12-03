@@ -61,7 +61,13 @@ $("#zoneTabs").addEventListener("keydown", e => {
 const vid = $("#heroVid"), vbtn = $("#vidBtn");
 function setVid(play) { if (play) vid.play().catch(() => {}); else vid.pause(); vbtn.textContent = play ? "Pause video" : "Play video"; vbtn.setAttribute("aria-pressed", String(!play)); }
 vbtn.addEventListener("click", () => setVid(vid.paused));
-if (reduceMotion) setVid(false);
+// video page load hone ke BAAD shuru karo, taaki dheeme internet par buttons pehle chalein
+const startVideo = () => {
+  vid.src = matchMedia("(min-width: 900px)").matches ? "media/hero-1080.mp4" : "media/hero-720.mp4";
+  if (!reduceMotion && vbtn.getAttribute("aria-pressed") !== "true") setVid(true);
+};
+if (document.readyState === "complete") startVideo(); else addEventListener("load", startVideo, { once: true });
+if (reduceMotion) { vbtn.textContent = "Play video"; vbtn.setAttribute("aria-pressed", "true"); }
 // screen se bahar ho to video rok do (battery bachao)
 new IntersectionObserver(([e]) => { if (vbtn.getAttribute("aria-pressed") === "true") return; e.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }).observe(vid);
 
