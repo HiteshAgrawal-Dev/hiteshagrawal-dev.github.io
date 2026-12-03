@@ -7,11 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#2B1D14">
 <title>Sail Fiji on Aparima | Concept preview for Big Blue Fiji</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GqsWfEjHm73zbHa7lGbVXfv95jxypKuCtjd6kntjIRA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://marine-api.open-meteo.com https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6p13ug9Y/2TWPZMF0aIT0xv2TqxNkp62hhuZFDN2uAM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://marine-api.open-meteo.com https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="preload" href="fonts/clash-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/hero-poster.webp" as="image">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="preload" href="media/hero-poster-phone.webp" as="image" media="(max-width: 640px)">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232B1D14%27/%3E%3Cpath d=%27M6 24 16 8l10 16Z%27 fill=%27%23A8452A%27/%3E%3C/svg%3E">
 </head>
@@ -29,7 +29,7 @@
 <main id="top">
   <!-- HERO: asli catamaran ka drone video -->
   <section class="hero" aria-labelledby="heroT">
-    <video id="heroVid" class="hero-media" muted loop playsinline preload="none" poster="media/hero-poster.webp" aria-hidden="true"></video>
+    <video id="heroVid" class="hero-media" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <h1 id="heroT">Sail Fiji on Aparima</h1>
@@ -59,9 +59,9 @@
   <!-- DAYS OUT HERE: photos -->
   <section class="days" aria-labelledby="daysT">
     <h2 id="daysT" class="sr">A day on board</h2>
-    <figure class="d1"><img src="media/dive-1600.webp" srcset="media/dive-800.webp 800w, media/dive-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" alt="A freediver swimming over a coral reef in clear blue water" loading="lazy" width="1600" height="1067"><figcaption>Morning: snorkel and dive the reef straight off the back of the boat</figcaption></figure>
-    <figure class="d2"><img src="media/yasawa-beach-1600.webp" srcset="media/yasawa-beach-800.webp 800w, media/yasawa-beach-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 42vw" alt="Empty golden beach in the Yasawa Islands at sunset, a small boat at anchor" loading="lazy" width="1600" height="1067"><figcaption>Afternoon: a beach in the Yasawas with nobody else on it</figcaption></figure>
-    <figure class="d3"><img src="media/sunset-aboard-1600.webp" srcset="media/sunset-aboard-800.webp 800w, media/sunset-aboard-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 42vw" alt="A guest with a drink on deck watching the sun set over the sea" loading="lazy" width="1600" height="1067"><figcaption>Evening: drinks on deck as the sun goes down</figcaption></figure>
+    <figure class="d1"><img src="media/dive-1600.webp" srcset="media/dive-800.webp 800w, media/dive-1100.webp 1100w, media/dive-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 58vw" alt="A freediver swimming over a coral reef in clear blue water" loading="lazy" width="1600" height="1067"><figcaption>Morning: snorkel and dive the reef straight off the back of the boat</figcaption></figure>
+    <figure class="d2"><img src="media/yasawa-beach-1600.webp" srcset="media/yasawa-beach-800.webp 800w, media/yasawa-beach-1100.webp 1100w, media/yasawa-beach-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 42vw" alt="Empty golden beach in the Yasawa Islands at sunset, a small boat at anchor" loading="lazy" width="1600" height="1067"><figcaption>Afternoon: a beach in the Yasawas with nobody else on it</figcaption></figure>
+    <figure class="d3"><img src="media/sunset-aboard-1600.webp" srcset="media/sunset-aboard-800.webp 800w, media/sunset-aboard-1100.webp 1100w, media/sunset-aboard-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 42vw" alt="A guest with a drink on deck watching the sun set over the sea" loading="lazy" width="1600" height="1067"><figcaption>Evening: drinks on deck as the sun goes down</figcaption></figure>
   </section>
 
   <!-- BOAT TOUR (photos) -->
@@ -70,7 +70,7 @@
       <div class="head"><h2 id="boatT">Look around the boat</h2><p class="lead">Pick a part of the boat on the plan or the tabs to see what it's like on board.</p></div>
       <div class="tour">
         <div class="tour-photo">
-          <img id="tourImg" src="media/deck-1600.webp" srcset="media/deck-800.webp 800w, media/deck-1600.webp 1600w" sizes="(max-width: 1020px) 100vw, 60vw" alt="" width="1600" height="1067" loading="lazy">
+          <img id="tourImg" src="media/deck-1600.webp" srcset="media/deck-800.webp 800w, media/deck-1100.webp 1100w, media/deck-1600.webp 1600w" sizes="(max-width: 1020px) 90vw, 60vw" alt="" width="1600" height="1067" loading="lazy">
           <p class="tour-note">Photos of a similar catamaran for this preview. Aparima's own photos go here.</p>
         </div>
         <div class="tour-side">
@@ -172,10 +172,10 @@
     <div class="wrap">
       <div class="head"><h2 id="obT">Trips people love</h2><p class="lead">Start from one of these and change anything in the planner.</p></div>
       <ul class="packs">
-        <li><img src="media/kuata-800.webp" alt="Palm trees and a calm beach on Kuata Island, Fiji" loading="lazy" width="800" height="533"><h3>Family islands</h3><p>3 nights of calm anchorages, easy snorkels, beaches and a village visit.</p><button type="button" class="btn btn-line-dark" data-pack="3|snorkel,beach,village" data-guests="4">Plan this trip</button></li>
-        <li><img src="media/couple-800.webp" alt="A couple sitting on the bow of a boat at sunset" loading="lazy" width="800" height="533"><h3>Honeymoon</h3><p>5 nights, quiet bays, the Cast Away island and sunsets on deck.</p><button type="button" class="btn btn-line-dark" data-pack="5|beach,snorkel,hike" data-guests="2">Plan this trip</button></li>
-        <li><img src="media/surf-800.webp" alt="Surfers riding a long reef wave seen from above" loading="lazy" width="800" height="533"><h3>Surf and fish</h3><p>3 nights between Cloudbreak, the outer reefs and blue-water trolling.</p><button type="button" class="btn btn-line-dark" data-pack="3|surf,fish,spear" data-guests="4">Plan this trip</button></li>
-        <li><img src="media/snorkel-800.webp" alt="A snorkeller floating over a shallow turquoise coral reef" loading="lazy" width="800" height="533"><h3>Mantas and the Blue Lagoon</h3><p>7 nights all the way north to the manta passage and the caves.</p><button type="button" class="btn btn-line-dark" data-pack="7|dive,snorkel,beach" data-guests="4">Plan this trip</button></li>
+        <li><img src="media/kuata-800.webp" srcset="media/kuata-800.webp 800w, media/kuata-1100.webp 1100w" sizes="(max-width: 640px) 90vw, (max-width: 1020px) 50vw, 25vw" alt="Palm trees and a calm beach on Kuata Island, Fiji" loading="lazy" width="800" height="533"><h3>Family islands</h3><p>3 nights of calm anchorages, easy snorkels, beaches and a village visit.</p><button type="button" class="btn btn-line-dark" data-pack="3|snorkel,beach,village" data-guests="4">Plan this trip</button></li>
+        <li><img src="media/couple-800.webp" srcset="media/couple-800.webp 800w, media/couple-1100.webp 1100w" sizes="(max-width: 640px) 90vw, (max-width: 1020px) 50vw, 25vw" alt="A couple sitting on the bow of a boat at sunset" loading="lazy" width="800" height="533"><h3>Honeymoon</h3><p>5 nights, quiet bays, the Cast Away island and sunsets on deck.</p><button type="button" class="btn btn-line-dark" data-pack="5|beach,snorkel,hike" data-guests="2">Plan this trip</button></li>
+        <li><img src="media/surf-800.webp" srcset="media/surf-800.webp 800w, media/surf-1100.webp 1100w" sizes="(max-width: 640px) 90vw, (max-width: 1020px) 50vw, 25vw" alt="Surfers riding a long reef wave seen from above" loading="lazy" width="800" height="533"><h3>Surf and fish</h3><p>3 nights between Cloudbreak, the outer reefs and blue-water trolling.</p><button type="button" class="btn btn-line-dark" data-pack="3|surf,fish,spear" data-guests="4">Plan this trip</button></li>
+        <li><img src="media/snorkel-800.webp" srcset="media/snorkel-800.webp 800w, media/snorkel-1100.webp 1100w" sizes="(max-width: 640px) 90vw, (max-width: 1020px) 50vw, 25vw" alt="A snorkeller floating over a shallow turquoise coral reef" loading="lazy" width="800" height="533"><h3>Mantas and the Blue Lagoon</h3><p>7 nights all the way north to the manta passage and the caves.</p><button type="button" class="btn btn-line-dark" data-pack="7|dive,snorkel,beach" data-guests="4">Plan this trip</button></li>
       </ul>
       <div class="incl">
         <h3>Every trip includes</h3>

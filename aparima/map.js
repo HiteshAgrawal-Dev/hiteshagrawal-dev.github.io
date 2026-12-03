@@ -51,7 +51,7 @@ addEventListener("resize", sizeViews);
 // ---------- terrain ----------
 let heights, HW, HH, ready = false, satReady = false;
 const img = new Image();
-img.src = "media/height.webp"; // lossless, png se aadha size
+img.src = small ? "media/height-sm.webp" : "media/height.webp"; // lossless, png se aadha size
 img.onload = () => build(img);
 
 function sampleElev(u, v) {

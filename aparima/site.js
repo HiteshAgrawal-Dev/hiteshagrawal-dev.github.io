@@ -28,7 +28,7 @@ const ZONES = {
   tramp: { img: "trampoline", alt: "Close-up of the rope netting of a catamaran trampoline", t: "Trampoline", p: "The nets between the two bows. Lie in the sun, watch for dolphins on the way out, and jump straight into the lagoon at anchor.", f: ["Sunbathing", "Dolphin watching", "Jump in at anchor"] }
 };
 // photos pehle se load kar lo taaki tab badalte hi turant dikhe
-addEventListener("load", () => Object.values(ZONES).forEach(z => { const i = new Image(); i.src = `media/${z.img}-${innerWidth < 900 ? 800 : 1600}.webp`; }), { once: true });
+addEventListener("load", () => Object.values(ZONES).forEach(z => { const i = new Image(); i.src = `media/${z.img}-${innerWidth < 900 ? 1100 : 1600}.webp`; }), { once: true });
 const tourImg = $("#tourImg");
 function showZone(k) {
   const z = ZONES[k];
@@ -38,8 +38,8 @@ function showZone(k) {
   $("#zoneF").innerHTML = z.f.map(x => `<li>${esc(x)}</li>`).join("");
   tourImg.classList.add("swap");
   setTimeout(() => {
-    tourImg.srcset = `media/${z.img}-800.webp 800w, media/${z.img}-1600.webp 1600w`;
-    tourImg.sizes = "(max-width: 1020px) 100vw, 60vw";
+    tourImg.srcset = `media/${z.img}-800.webp 800w, media/${z.img}-1100.webp 1100w, media/${z.img}-1600.webp 1600w`;
+    tourImg.sizes = "(max-width: 1020px) 90vw, 60vw";
     tourImg.src = `media/${z.img}-1600.webp`; tourImg.alt = z.alt;
     tourImg.classList.remove("swap");
   }, reduceMotion ? 0 : 180);
@@ -63,7 +63,7 @@ function setVid(play) { if (play) vid.play().catch(() => {}); else vid.pause(); 
 vbtn.addEventListener("click", () => setVid(vid.paused));
 // video page load hone ke BAAD shuru karo, taaki dheeme internet par buttons pehle chalein
 const startVideo = () => {
-  vid.src = matchMedia("(min-width: 900px)").matches ? "media/hero-1080.mp4" : "media/hero-720.mp4";
+  vid.src = matchMedia("(min-width: 641px)").matches ? (innerWidth >= 1100 ? "media/hero-1080.mp4" : "media/hero-720.mp4") : "media/hero-phone.mp4";
   if (!reduceMotion && vbtn.getAttribute("aria-pressed") !== "true") setVid(true);
 };
 if (document.readyState === "complete") startVideo(); else addEventListener("load", startVideo, { once: true });
