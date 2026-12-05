@@ -16,7 +16,11 @@ const SITES = {
   velvet: "https://timely-elf-a1ca9e.netlify.app",
   roamie: "https://roamie-three.vercel.app",
   avlune: "https://avlune-fashion-store.netlify.app",
-  parch: "https://p-arch-sigma.vercel.app"
+  parch: "https://p-arch-sigma.vercel.app",
+  aparima: "https://hiteshagrawal-dev.github.io/aparima/",
+  zan: "https://zanlearningstudio.netlify.app",
+  brainz: "https://brainzatwork-sg.netlify.app",
+  mun: "https://mun-nails-limerick.netlify.app"
 };
 const only = process.argv.slice(2);
 const W = 1440, H = 900, FRAMES = 6;

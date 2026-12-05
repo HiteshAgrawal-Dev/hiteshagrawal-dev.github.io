@@ -65,15 +65,16 @@
   deckIn.className = "deck-in";
   deck.appendChild(deckIn);
   // beech wale slot sabse upar: Kyte beech mein aata hai
-  const slotOrder = [3, 4, 2, 5, 1, 6, 0, 7].slice(0, N);
-  const cards = work.map((w, i) => {
+  const deckWork = work.slice(0, 8), DN = deckWork.length;
+  const slotOrder = [3, 4, 2, 5, 1, 6, 0, 7].slice(0, DN);
+  const cards = deckWork.map((w, i) => {
     const el = document.createElement("figure");
     el.className = "card";
     const img = new Image(720, 450);
     img.src = `img/c-${w.id}.webp`; img.alt = ""; img.decoding = "async";
     el.appendChild(img);
     const slot = slotOrder[i] ?? i;
-    const k = slot - (Math.min(N, 8) - 1) / 2;
+    const k = slot - (DN - 1) / 2;
     el.style.zIndex = String(20 - Math.round(Math.abs(k) * 2));
     deckIn.appendChild(el);
     return { el, k, delay: i * 85, last: "" };
@@ -86,7 +87,8 @@
   screen.innerHTML = work.map((w, i) => {
     const fr = Math.max(1, +w.frames || 1);
     return `<div class="layer${fr < 2 ? " single" : ""}" data-i="${i}"><img src="img/s-${w.id}.webp" width="960" height="${fr * 600}" alt="Screenshot of the ${esc(w.name)} website" loading="lazy" decoding="async"></div>`;
-  }).join("");
+  }).join("") + `<a class="screen-link" id="screenLink" target="_blank" rel="noopener noreferrer"><span>Open live site</span></a>`;
+  const screenLink = $("#screenLink");
   const layers = $$(".layer", screen).map((el, i) => { el.style.zIndex = String(i + 1); return { el, img: el.querySelector("img"), frames: Math.max(1, +work[i].frames || 1), last: "" }; });
   const items = $$("li", list).filter(li => !li.classList.contains("count"));
   const count = $(".count", list);
@@ -109,6 +111,8 @@
     items.forEach((li, j) => li.classList.toggle("on", j === i));
     layers.forEach((l, j) => l.el.classList.toggle("shown", j <= i));
     url.textContent = host(work[i].url);
+    const live = safeUrl(work[i].url);
+    if (live) { screenLink.href = live; screenLink.setAttribute("aria-label", `Open the live ${work[i].name} website in a new tab`); }
     count.textContent = `${i + 1} of ${N}`;
     renderMeta(work[i]);
   };

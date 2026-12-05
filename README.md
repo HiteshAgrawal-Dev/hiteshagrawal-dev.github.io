@@ -6,7 +6,8 @@ Meri personal portfolio website. Naya design: neela (blue) + navy + halka pink, 
 
 ## Isme kya hai
 - **Hero:** bada naam + mere asli websites ke screenshots patton (cards) ki tarah bant-te hain. Mouse hilane par halka 3D tilt. Koi bhaari 3D model nahi, isliye turant load hota hai.
-- **Work section:** scroll karte raho, left mein project ka naam bada hota hai aur right wale browser frame ke andar wahi website scroll hoti hai. Projects: Kyte, Lex Interface, Adeel, Porsche Lab, Velvet Crumbs, Roamie, Avlune, P-ARCH.
+- **Work section:** scroll karte raho, left mein project ka naam bada hota hai aur right wale browser frame ke andar wahi website scroll hoti hai. Projects: Kyte, Big Blue Fiji, Lex Interface, Brainz@Work, MUN Nails, Zan Learning, Adeel, Porsche Lab, Velvet Crumbs, Avlune. Window par tap karne se asli site naye tab mein khulti hai.
+- **How I build:** saaf likha hai ki main kya karta hoon (plan, likhna, test, launch) aur AI kya karta hai (code likhna).
 - Services, kaam kaise hota hai (4 steps), FAQ, contact (WhatsApp, email, form jo WhatsApp mein message bana deta hai).
 
 ## Apni details / naya project kaise daalein
