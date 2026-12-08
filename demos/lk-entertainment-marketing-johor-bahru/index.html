@@ -1,528 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LK Entertainment | Event Management in Johor Bahru & Kuala Lumpur</title>
-<meta name="description" content="Event planner in Johor Bahru and Kuala Lumpur. Grand openings, concerts, annual dinners, corporate conferences, roadshows, festive events and charity runs. 10+ years, 1528 events.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LK Entertainment | Event Management in Johor Bahru & Kuala Lumpur</title><meta name="description" content="Event planner in Johor Bahru and Kuala Lumpur: grand openings, concerts, annual dinners, conferences, roadshows, festive events and charity runs. 10+ years, 1528 events.">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/concert1.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"EventPlanner","name":"LK Entertainment Marketing (M) Sdn Bhd","telephone":"+60167640795","email":"Lye@lkevent.co","url":"https://eventplannermy.com/",
-"address":{"@type":"PostalAddress","streetAddress":"No 37, Jalan Sutera Merah 3, Taman Sutera","postalCode":"81200","addressLocality":"Johor Bahru","addressRegion":"Johor","addressCountry":"MY"},
-"areaServed":["Johor Bahru","Kuala Lumpur","Johor","Malaysia"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"36"}}
-</script>
-<style>
-/* Concept: an event runs on a cue sheet. The page opens like a show (house lights down, spot up),
-   and the main tool builds a draft run sheet the client can send on WhatsApp. */
-@property --r{syntax:'<length>';inherits:true;initial-value:0px}
-:root{--stage:#15120F;--stage2:#201C18;--line:#3A342D;--gel:#FFD23F;--gel2:#F5B700;--pink:#E5487F;--paper:#EEF0F2;--ink:#15120F;--mut:#9A9286;--mut2:#5F5A52;
---d:"Big Shoulders Display",Impact,sans-serif;--b:"Instrument Sans",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font-family:var(--b);background:var(--stage);color:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gel);outline-offset:3px}
-.wrap{width:min(1180px,92vw);margin:0 auto}
-h2{font-family:var(--d);font-weight:800;font-size:clamp(44px,6.4vw,88px);line-height:.92;letter-spacing:-.005em;text-transform:uppercase}
-.lead{color:#cfc8bd;font-size:clamp(17px,1.5vw,19px);max-width:60ch;margin-top:18px}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:15px 26px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.gel{background:var(--gel);color:var(--ink)}
-.btn.gel:hover{background:#ffe07a}
-.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff55}
-.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
-.btn svg{width:18px;height:18px}
-
-/* sample ribbon */
-.ribbon{background:var(--gel);color:var(--ink);font-size:13.5px;font-weight:500;text-align:center;padding:7px 14px}
-
-/* header */
-header{position:sticky;top:0;z-index:50;background:#15120fd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}
-.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-.nav img{height:38px;width:auto}
-.nav ul{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
-.nav ul a{text-decoration:none;color:#d8d2c8}
-.nav ul a:hover{color:var(--gel)}
-.nav .btn{padding:10px 18px;font-size:14.5px}
-@media(max-width:860px){.nav ul{display:none}}
-
-/* hero: house lights */
-.hero{position:relative;height:min(92vh,860px);min-height:560px;overflow:hidden;background:#000}
-.hero .photo{position:absolute;inset:0;background:url(img/concert1.jpg) center/cover;transform:scale(1.08);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
-.hero .spot{position:absolute;inset:0;--r:0px;background:radial-gradient(circle var(--r) at var(--mx,50%) var(--my,42%),transparent 0,transparent 55%,rgba(10,8,6,.55) 78%,rgba(10,8,6,.97) 100%);transition:--r 1.3s cubic-bezier(.3,.6,.2,1)}
-.lights .hero .spot{--r:1400px}
-.lights .hero .photo{transform:scale(1)}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,18,15,.15) 30%,rgba(21,18,15,.92) 92%)}
-.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:64px}
-.hero h1{font-family:var(--d);font-weight:900;text-transform:uppercase;font-size:clamp(58px,10vw,150px);line-height:.86;letter-spacing:-.01em;max-width:11ch}
-.hero h1 span{display:block;overflow:hidden}
-.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.lights .hero h1 span i{transform:none}
-.hero h1 span:nth-child(2) i{transition-delay:.12s}
-.hero h1 span:nth-child(3) i{transition-delay:.24s}
-.hero .sub{font-size:clamp(17px,1.6vw,20px);color:#e6e0d6;max-width:46ch;margin-top:22px;opacity:0;transition:opacity 1s .7s}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;opacity:0;transition:opacity 1s .9s}
-.lights .hero .sub,.lights .hero .cta{opacity:1}
-.cue{position:absolute;z-index:3;top:22px;right:4vw;display:flex;align-items:center;gap:10px;font-size:13.5px;color:#e6e0d6;background:#15120fb3;border:1px solid #ffffff22;border-radius:99px;padding:8px 14px;backdrop-filter:blur(8px)}
-.cue b{color:#fff;font-weight:600}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 #e5487f99;animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px #e5487f00}100%{box-shadow:0 0 0 0 #e5487f00}}
-.credit-hero{position:absolute;z-index:3;right:4vw;bottom:18px;font-size:12px;color:#ffffff88}
-
-/* numbers */
-.nums{border-bottom:1px solid #ffffff14}
-.nums .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
-.num{padding:30px 0 28px;border-left:1px solid #ffffff14;padding-left:22px}
-.num:first-child{border-left:0;padding-left:0}
-.num b{display:block;font-family:var(--d);font-size:clamp(38px,4.6vw,60px);font-weight:800;line-height:1;color:var(--gel)}
-.num span{font-size:14.5px;color:var(--mut)}
-@media(max-width:760px){.nums .wrap{grid-template-columns:repeat(2,1fr)}.num{border-left:0;padding-left:0;border-top:1px solid #ffffff14}.num:first-child{grid-column:1/-1;border-top:0}}
-
-section{padding:110px 0}
-@media(max-width:760px){section{padding:76px 0}}
-
-/* work */
-.work-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
-.chip{background:transparent;color:#d8d2c8;border:1.5px solid var(--line);border-radius:99px;padding:9px 16px;font-size:14.5px;font-weight:500;transition:.2s}
-.chip:hover{border-color:#8a8378;color:#fff}
-.chip[aria-pressed=true]{background:var(--gel);border-color:var(--gel);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:220px;gap:10px;margin-top:26px}
-.tile{position:relative;overflow:hidden;border-radius:10px;grid-column:span 4;background:var(--stage2);transition:opacity .35s,transform .35s}
-.tile.big{grid-column:span 8;grid-row:span 2}
-.tile.tall{grid-row:span 2}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.tile:hover img{transform:scale(1.04)}
-.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,8,6,.88));font-size:14px;color:#e9e3d9}
-.tile figcaption b{display:block;font-size:16px;color:#fff;font-weight:600}
-.tile.hide{display:none}
-@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}.tile,.tile.big,.tile.tall{grid-column:span 1;grid-row:span 1}.tile.big{grid-column:span 2;grid-row:span 2}}
-.after{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;border:1px solid var(--line);border-radius:12px}
-.after p{color:#d8d2c8}
-
-/* case studies */
-.cases{background:var(--paper);color:var(--ink)}
-.cases .lead{color:var(--mut2)}
-.case{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;margin-top:80px}
-.case:nth-child(even) .pics{order:2}
-.pics{position:relative}
-.pics .main{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
-.pics .sm{position:absolute;width:42%;aspect-ratio:4/3;object-fit:cover;right:-22px;bottom:-34px;border-radius:10px;border:6px solid var(--paper)}
-.case:nth-child(even) .pics .sm{right:auto;left:-22px}
-.case .yr{font-family:var(--d);font-weight:800;font-size:22px;color:var(--gel2)}
-.case h3{font-family:var(--d);font-weight:800;font-size:clamp(34px,3.6vw,50px);line-height:.95;text-transform:uppercase;margin:6px 0 20px}
-.case dl{display:grid;gap:16px}
-.case dt{font-weight:700;font-size:14.5px}
-.case dd{color:#3d3832;font-size:16.5px}
-.case .who{margin-top:22px;font-size:14px;color:var(--mut2)}
-@media(max-width:860px){.case{grid-template-columns:1fr;gap:50px;margin-top:64px}.case:nth-child(even) .pics{order:0}.pics .sm{right:-8px}.case:nth-child(even) .pics .sm{left:-8px}}
-.cases .after{border-color:#d3d6db;background:#fff}
-.cases .after p{color:#3d3832}
-
-/* planner (run sheet) */
-.plan .head{max-width:760px}
-.planner{display:grid;grid-template-columns:420px 1fr;gap:28px;margin-top:46px;align-items:start}
-.panel{background:var(--stage2);border:1px solid var(--line);border-radius:16px;padding:26px}
-.field{margin-bottom:22px}
-.field>label,.field>.lbl{display:block;font-size:14px;font-weight:600;color:#e9e3d9;margin-bottom:10px}
-.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.types button{text-align:left;background:#15120f;color:#d8d2c8;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;line-height:1.25;transition:.2s}
-.types button:hover{border-color:#8a8378}
-.types button[aria-pressed=true]{border-color:var(--gel);color:#fff;background:#2a2418}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input,select{width:100%;font:inherit;font-size:15px;color:#fff;background:#15120f;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;color-scheme:dark}
-input:focus,select:focus{border-color:var(--gel);outline:0}
-.range{display:flex;align-items:center;gap:14px}
-.range input{padding:0;border:0;background:none;accent-color:var(--gel)}
-.range output{min-width:62px;font-family:var(--d);font-weight:800;font-size:28px;color:var(--gel);text-align:right}
-.adds{display:flex;flex-wrap:wrap;gap:8px}
-.adds label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer;color:#d8d2c8;transition:.2s}
-.adds input{position:absolute;opacity:0;width:1px;height:1px}
-.adds label:has(input:checked){border-color:var(--gel);color:#fff;background:#2a2418}
-.adds label:has(input:focus-visible){outline:3px solid var(--gel);outline-offset:2px}
-.adds label::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #8a8378}
-.adds label:has(input:checked)::before{background:var(--gel);border-color:var(--gel)}
-
-.sheet{background:var(--paper);color:var(--ink);border-radius:16px;padding:30px 30px 26px;position:relative;min-height:100%}
-.sheet-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:16px}
-.sheet-top h3{font-family:var(--d);font-weight:800;font-size:34px;line-height:.95;text-transform:uppercase}
-.sheet-top p{font-size:14px;color:var(--mut2);margin-top:6px}
-.count{text-align:right;flex-shrink:0}
-.count b{display:block;font-family:var(--d);font-size:48px;font-weight:900;line-height:.9}
-.count span{font-size:13px;color:var(--mut2)}
-.cues{list-style:none;margin-top:8px;position:relative}
-.cues li{display:grid;grid-template-columns:74px 30px 1fr;align-items:baseline;padding:11px 0;border-bottom:1px dashed #c9ccd1;animation:cueIn .45s both}
-@keyframes cueIn{from{opacity:0;transform:translateX(-10px)}}
-.cues time{font-family:var(--d);font-weight:800;font-size:22px}
-.cues .n{font-size:12.5px;color:var(--mut2);font-weight:600}
-.cues .t b{font-weight:600}
-.cues .t small{display:block;color:var(--mut2);font-size:13.5px}
-.cues .lk{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;background:var(--gel);border-radius:4px;padding:1px 6px;vertical-align:2px}
-.sheet-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
-.sheet-foot .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px #15120f55}
-.sheet-foot .note{font-size:13px;color:var(--mut2);flex-basis:100%}
-@media(max-width:960px){.planner{grid-template-columns:1fr}}
-@media(max-width:480px){.panel,.sheet{padding:20px}.cues li{grid-template-columns:62px 1fr}.cues .n{display:none}.count b{font-size:38px}.sheet-top h3{font-size:28px}}
-
-/* services */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
-.svc{background:var(--stage2);border-radius:12px;overflow:hidden;border:1px solid #ffffff10}
-.svc img{aspect-ratio:16/10;object-fit:cover;width:100%}
-.svc div{padding:20px 22px 24px}
-.svc h3{font-size:19px;font-weight:600}
-.svc p{color:var(--mut);font-size:15px;margin-top:6px}
-@media(max-width:860px){.svc-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:540px){.svc-grid{grid-template-columns:1fr}}
-
-/* clients */
-.clients{background:var(--paper);color:var(--ink)}
-.logos{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:#d9dce0;border:1px solid #d9dce0;border-radius:12px;overflow:hidden;margin-top:44px}
-.logos div{background:#fff;display:grid;place-items:center;height:96px;padding:16px}
-.logos img{max-height:46px;max-width:100%;object-fit:contain;filter:grayscale(1);opacity:.75;transition:.3s}
-.logos div:hover img{filter:none;opacity:1}
-@media(max-width:860px){.logos{grid-template-columns:repeat(4,1fr)}}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.quotes figure{background:#fff;border-radius:12px;padding:26px;border:1px solid #e1e4e8}
-.quotes blockquote{font-size:16.5px;color:#2d2924}
-.quotes figcaption{margin-top:18px;font-size:14px;color:var(--mut2)}
-.quotes figcaption b{display:block;color:var(--ink);font-size:15px}
-@media(max-width:860px){.quotes{grid-template-columns:1fr}}
-
-/* team */
-.team{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
-.team img{border-radius:14px;width:100%}
-@media(max-width:860px){.team{grid-template-columns:1fr}}
-
-/* faq */
-.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}
-details{border-bottom:1px solid var(--line);padding:20px 0}
-summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:26px;line-height:1;color:var(--gel);transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:#cfc8bd;margin-top:12px;max-width:62ch}
-@media(max-width:860px){.faq{grid-template-columns:1fr;gap:20px}}
-
-/* contact */
-.contact{background:var(--gel);color:var(--ink)}
-.contact h2{max-width:12ch}
-.offices{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:22px;margin-top:46px}
-.office{background:#fff6;border-radius:12px;padding:24px;border:1px solid #15120f22}
-.office h3{font-family:var(--d);font-weight:800;font-size:28px;text-transform:uppercase}
-.office p{margin-top:8px;font-size:15.5px}
-.office a{font-weight:600}
-.contact iframe{width:100%;height:100%;min-height:240px;border:0;border-radius:12px}
-.contact .btn.dark{background:var(--ink);color:#fff}
-@media(max-width:860px){.offices{grid-template-columns:1fr}}
-
-footer{padding:34px 0;color:var(--mut);font-size:13.5px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.wa-float svg{width:30px;height:30px;fill:#fff}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:#fff;color:var(--ink);padding:12px 18px;border-radius:10px;font-weight:600;font-size:14.5px;z-index:70;transition:.3s;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero .spot{--r:1400px}.hero h1 span i{transform:none}.hero .sub,.hero .cta{opacity:1}.hero .photo{transform:none}}
-</style>
-</head>
-<body>
-
-<div class="ribbon">Free sample website made for LK Entertainment by Hitesh. All photos and facts are from your own website.</div>
-
-<header><nav class="wrap nav" aria-label="Main">
-  <a href="#top" aria-label="LK Entertainment home"><img src="img/logo.png" alt="LK Entertainment event management" width="223" height="59"></a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#cases">Case studies</a></li><li><a href="#plan">Plan an event</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
-  <a class="btn gel" href="#plan">Get a run sheet</a>
-</nav></header>
-
-<main id="top">
-<section class="hero" style="padding:0" aria-label="Intro">
-  <div class="photo" role="img" aria-label="Crowd at a concert produced by LK Entertainment"></div>
-  <div class="spot"></div><div class="shade"></div>
-  <div class="cue"><span class="dot"></span> Johor Bahru <b id="clock">--:--</b></div>
-  <div class="wrap in">
-    <h1><span><i>Events</i></span><span><i>that run</i></span><span><i>on cue.</i></span></h1>
-    <p class="sub">Event management in Johor Bahru and Kuala Lumpur. Grand openings, concerts, annual dinners and roadshows, planned and run by one in-house crew.</p>
-    <div class="cta">
-      <a class="btn gel" href="#plan">Plan my event</a>
-      <a class="btn ghost" href="#work">See our events</a>
-    </div>
-  </div>
-  <div class="credit-hero">Photo: LK Entertainment concert production</div>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EventPlanner","name":"LK Entertainment Marketing (M) Sdn Bhd","telephone":"+60167640795","email":"Lye@lkevent.co","url":"https://eventplannermy.com/","address":{"@type":"PostalAddress","streetAddress":"No 37, Jalan Sutera Merah 3, Taman Sutera","postalCode":"81200","addressLocality":"Johor Bahru","addressRegion":"Johor","addressCountry":"MY"},"areaServed":["Johor Bahru","Kuala Lumpur","Malaysia"]}</script>
+</head><body>
+<div class="curtain" aria-hidden="true"><i></i><i></i><div class="cnt">0</div><div class="cap">LK Entertainment, event management</div></div>
+<div class="ribbon">Free sample website made for <b>LK Entertainment</b> by Hitesh. All photos and facts are from your own website.</div>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="LK Entertainment home"><i>LK</i>LK ENTERTAINMENT</a>
+<nav class="menu" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="events.html">Events</a><a href="case-studies.html">Case studies</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav>
+<button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<div class="drawer"><a href="index.html">Home</a><a href="events.html">Events</a><a href="case-studies.html">Case studies</a><a href="services.html">Services</a><a href="contact.html">Contact</a><p>+60 16-764 0795 · Lye@lkevent.co</p></div>
+<main>
+<section class="hero">
+<div class="bg"><img src="img/concert1.jpg" alt="Crowd at a concert produced by LK Entertainment"></div>
+<div class="live"><span class="dot"></span>Johor Bahru <b id="clock">--:--</b></div>
+<div class="wrap in">
+<h1 class="disp h-xl split">We run the show</h1>
+<div class="row"><p>Event management in Johor Bahru and Kuala Lumpur. Grand openings, concerts, annual dinners and roadshows, planned and run by one in-house crew.</p>
+<a class="btn btn-y" href="#plan">Plan my event <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div><div class="scrollcue"></div>
 </section>
 
-<div class="nums"><div class="wrap">
-  <div class="num"><b data-n="10" data-s="+">10+</b><span>years running events</span></div>
-  <div class="num"><b data-n="1528">1528</b><span>events produced</span></div>
-  <div class="num"><b data-n="786">786</b><span>clients served</span></div>
-  <div class="num"><b data-n="23">23</b><span>people in-house</span></div>
-  <div class="num"><b data-n="10000" data-s="+">10,000+</b><span>event tools we own</span></div>
+<section class="statement pad"><div class="wrap">
+<p>For more than ten years, malls, developers, hotels and global brands have trusted us with the nights their guests remember. Stage, sound, artists, decoration and the run sheet, all from one team.</p>
+<div class="nums" style="margin-top:80px">
+<div><b data-n="1528">1528</b><span>events produced</span></div>
+<div><b data-n="786">786</b><span>clients</span></div>
+<div><b data-n="23">23</b><span>people in-house</span></div>
+<div><b data-n="10000" data-s="+">10,000+</b><span>event tools we own</span></div>
+</div></div></section>
+
+<section class="expand"><div class="frame"><img src="img/fest1.jpg" alt="Merdeka festive concert crowd"></div>
+<div class="over"><h2 class="disp h-l split">Every crowd counts</h2></div></section>
+
+<div class="mq yb"><div class="tr"><span>Grand openings</span><span>Concerts</span><span>Annual dinners</span><span>Roadshows</span><span>Festive events</span><span>Charity runs</span><span>Grand openings</span><span>Concerts</span><span>Annual dinners</span><span>Roadshows</span><span>Festive events</span><span>Charity runs</span></div></div>
+
+<section class="hz"><div class="track">
+<div class="intro"><h2 class="disp h-l split">Seven kinds of nights</h2><p class="lead" style="margin-top:24px">Scroll through the events we plan most. Each one has its own crew, its own checklist and its own run sheet.</p>
+<a class="btn btn-y" href="events.html" style="margin-top:30px">See all events <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<a class="panel" href="events.html"><div class="im"><img src="img/mgmt.jpg" alt="Opening & launching ceremony" loading="lazy"></div><div class="tx"><div><span class="n">01 / 07</span><h3>Opening & launching ceremony</h3></div><p>The first impression matters. Lion dance, VIP launch, ribbon and fireworks.</p></div></a><a class="panel" href="events.html"><div class="im"><img src="img/concert2.jpg" alt="Concert" loading="lazy"></div><div class="tx"><div><span class="n">02 / 07</span><h3>Concert</h3></div><p>Artist booking, stage, sound and lighting for crowds and countdowns.</p></div></a><a class="panel" href="events.html"><div class="im"><img src="img/dinner2.jpg" alt="Annual & gala dinner" loading="lazy"></div><div class="tx"><div><span class="n">03 / 07</span><h3>Annual & gala dinner</h3></div><p>Appreciation nights with shows, awards and lucky draws.</p></div></a><a class="panel" href="events.html"><div class="im"><img src="img/corp1.jpg" alt="Conference & seminar" loading="lazy"></div><div class="tx"><div><span class="n">04 / 07</span><h3>Conference & seminar</h3></div><p>Registration to keynote to group photo, run on time.</p></div></a><a class="panel" href="events.html"><div class="im"><img src="img/road1.jpg" alt="Roadshow & brand activation" loading="lazy"></div><div class="tx"><div><span class="n">05 / 07</span><h3>Roadshow & brand activation</h3></div><p>Your brand in high foot-traffic malls, city after city.</p></div></a><a class="panel" href="events.html"><div class="im"><img src="img/fest1.jpg" alt="Festive event" loading="lazy"></div><div class="tx"><div><span class="n">06 / 07</span><h3>Festive event</h3></div><p>Merdeka, Deepavali, Chinese New Year and Christmas for malls and developers.</p></div></a><a class="panel" href="events.html"><div class="im"><img src="img/run1.jpg" alt="Charity run & sport" loading="lazy"></div><div class="tx"><div><span class="n">07 / 07</span><h3>Charity run & sport</h3></div><p>CSR runs from race kit to flag-off to prize giving.</p></div></a>
+</div></section>
+
+<section class="pad"><div class="wrap">
+<h2 class="disp h-l split">Case studies</h2><p class="lead rise" style="margin:26px 0 60px">What the client needed, what our crew did, how the day went.</p>
+<div class="stack">
+<article class="card"><div class="ph"><img src="img/rf.jpg" alt="Officiating ceremony at the Opera House opening" loading="lazy"></div><div class="bd"><div><span class="yr">2019 · R&amp;F Group</span><h3>Permaisuri Zarith Sofiah Opera House grand opening</h3></div>
+<dl><div><dt>The brief</dt><dd>The first opera house in Johor Bahru needed an opening night to match it.</dd></div><div><dt>On the day</dt><dd>An officiating ceremony with VIP guests on stage.</dd></div></dl><a class="btn btn-k" href="case-studies.html">Read the case <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+<article class="card"><div class="ph"><img src="img/kerry1.jpg" alt="Kerry engagement day guests" loading="lazy"></div><div class="bd"><div><span class="yr">20 June 2019 · Kerry Ingredients</span><h3>Quality &amp; Food Safety Engagement Day</h3></div>
+<dl><div><dt>The brief</dt><dd>Clients flew in from the Philippines, Indonesia, Thailand and Hong Kong to see Kerry's process up close.</dd></div><div><dt>What we did</dt><dd>Planning, coordination, logistics, venue management and execution at DoubleTree by Hilton JB.</dd></div></dl><a class="btn btn-k" href="case-studies.html">Read the case <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+<article class="card"><div class="ph"><img src="img/deepavali.jpg" alt="Umbrella canopy over Little India" loading="lazy"></div><div class="bd"><div><span class="yr">2018 · Little India JB</span><h3>Deepavali celebration at Little India</h3></div>
+<dl><div><dt>The brief</dt><dd>The Little India business community wanted to celebrate Deepavali and give thanks for a good year.</dd></div><div><dt>On the day</dt><dd>The street turned into a canopy of colour for the festival.</dd></div></dl><a class="btn btn-y" href="case-studies.html">Read the case <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+</div></div></section>
+
+<section class="k pad" id="plan"><div class="wrap">
+<h2 class="disp h-l split">Get your run sheet</h2>
+<p class="lead rise" style="margin-top:26px">Every event we run follows a cue sheet. Pick your event and get a draft programme with timings in seconds, then send it to our planners.</p>
+<div class="planner">
+<form class="pform" onsubmit="return false">
+<div class="fld"><span class="lb" id="tl">Type of event</span><div class="types" id="types" role="group" aria-labelledby="tl"></div></div>
+<div class="fld two"><div><label for="date">Date</label><input type="date" id="date"></div><div><label for="start">Starts at</label><input type="time" id="start" value="19:00" step="900"></div></div>
+<div class="fld"><label for="guests">Guests</label><div class="rng"><input type="range" id="guests" min="30" max="3000" step="10" value="300"><output id="gout">300</output></div></div>
+<div class="fld"><label for="city">Where</label><select id="city"><option>Johor Bahru</option><option>Kuala Lumpur</option><option>Elsewhere in Johor</option><option>Other city</option></select></div>
+<div class="fld" style="margin:0"><span class="lb">LK should also handle</span><div class="adds" id="adds">
+<label><input type="checkbox" value="emcee" checked>Emcee</label><label><input type="checkbox" value="av" checked>Sound &amp; lighting</label><label><input type="checkbox" value="talent">Artists</label><label><input type="checkbox" value="deco">Stage &amp; deco</label><label><input type="checkbox" value="fireworks">Fireworks</label><label><input type="checkbox" value="photo">Photo &amp; video</label></div></div>
+</form>
+<div class="sheet" aria-live="polite">
+<div class="sh-top"><div><h3 id="stitle">Grand opening</h3><p id="smeta"></p></div><div class="cd"><b id="days">--</b><span id="dlabel">days to go</span></div></div>
+<ol class="cues" id="cues"></ol>
+<div class="sh-ft"><a class="btn btn-k" href="#" id="send">Send this plan on WhatsApp <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn btn-o" type="button" id="copy">Copy</button>
+<p>Draft only. Your planner adjusts timings to your venue. <span class="tag" style="margin:0">LK</span> marks what our crew handles.</p></div>
 </div></div>
-
-<section id="work"><div class="wrap">
-  <div class="work-top">
-    <div><h2>Our events</h2><p class="lead">Every photo here is an event our crew planned and ran. Pick a type to see what we have done.</p></div>
-  </div>
-  <div class="chips" role="group" aria-label="Filter by event type">
-    <button class="chip" aria-pressed="true" data-f="all">All</button>
-    <button class="chip" aria-pressed="false" data-f="opening">Opening / launch</button>
-    <button class="chip" aria-pressed="false" data-f="concert">Concert</button>
-    <button class="chip" aria-pressed="false" data-f="dinner">Annual dinner</button>
-    <button class="chip" aria-pressed="false" data-f="corporate">Conference</button>
-    <button class="chip" aria-pressed="false" data-f="roadshow">Roadshow</button>
-    <button class="chip" aria-pressed="false" data-f="festive">Festive</button>
-    <button class="chip" aria-pressed="false" data-f="run">Charity run</button>
-  </div>
-  <div class="grid" id="grid">
-    <figure class="tile big" data-t="concert"><img src="img/hero.jpg" alt="Countdown concert with fireworks" loading="lazy"><figcaption><b>Countdown concert</b>Artists, stage, sound and fireworks</figcaption></figure>
-    <figure class="tile" data-t="opening"><img src="img/rf.jpg" alt="Officiating ceremony at Permaisuri Zarith Sofiah Opera House" loading="lazy"><figcaption><b>Opera House grand opening</b>R&amp;F Group, Johor Bahru</figcaption></figure>
-    <figure class="tile" data-t="festive"><img src="img/deepavali.jpg" alt="Deepavali umbrellas at Little India Johor Bahru" loading="lazy"><figcaption><b>Deepavali at Little India</b>Johor Bahru, 2018</figcaption></figure>
-    <figure class="tile tall" data-t="dinner"><img src="img/dinner2.jpg" alt="Singer performing at a corporate annual dinner" loading="lazy"><figcaption><b>Annual dinner</b>Live band and show</figcaption></figure>
-    <figure class="tile" data-t="opening"><img src="img/mgmt.jpg" alt="New Proton car launch on stage" loading="lazy"><figcaption><b>Car launch</b>Stage reveal and lighting</figcaption></figure>
-    <figure class="tile" data-t="festive"><img src="img/fest1.jpg" alt="Crowd at a Merdeka festive concert" loading="lazy"><figcaption><b>Merdeka celebration</b>Festive concert</figcaption></figure>
-    <figure class="tile" data-t="corporate"><img src="img/corp1.jpg" alt="Corporate conference stage and audience" loading="lazy"><figcaption><b>Corporate conference</b>Stage, screens and AV</figcaption></figure>
-    <figure class="tile" data-t="corporate"><img src="img/kerry1.jpg" alt="Kerry Quality and Food Safety Engagement Day guests" loading="lazy"><figcaption><b>Kerry engagement day</b>DoubleTree by Hilton JB</figcaption></figure>
-    <figure class="tile" data-t="roadshow"><img src="img/road1.jpg" alt="Mall roadshow booth" loading="lazy"><figcaption><b>Mall roadshow</b>Brand activation in the atrium</figcaption></figure>
-    <figure class="tile" data-t="concert"><img src="img/concert2.jpg" alt="Concert stage at night" loading="lazy"><figcaption><b>Outdoor concert</b>Full stage build</figcaption></figure>
-    <figure class="tile" data-t="dinner"><img src="img/dinner1.jpg" alt="Themed entrance for a corporate dinner" loading="lazy"><figcaption><b>Themed dinner</b>Entrance and photo wall</figcaption></figure>
-    <figure class="tile" data-t="opening"><img src="img/open2.jpg" alt="Guests at a sales gallery opening" loading="lazy"><figcaption><b>Sales gallery opening</b>Property launch</figcaption></figure>
-    <figure class="tile" data-t="run"><img src="img/run1.jpg" alt="Runners at the start line of a charity run" loading="lazy"><figcaption><b>Charity run</b>Flag-off and race day</figcaption></figure>
-    <figure class="tile" data-t="roadshow"><img src="img/road2.jpg" alt="Families at a mall activity booth" loading="lazy"><figcaption><b>Family roadshow</b>Games and activities</figcaption></figure>
-  </div>
-  <div class="after"><p>Seen an event like yours? Tell us the date and we will send a plan.</p><a class="btn gel wa" data-msg="Hi LK, I saw your events on the website. I'm planning an event and would like a quote." href="#">Ask on WhatsApp</a></div>
 </div></section>
 
-<section class="cases" id="cases"><div class="wrap">
-  <h2>Case studies</h2>
-  <p class="lead">What the client needed, what our crew did, and how the day went.</p>
-
-  <article class="case">
-    <div class="pics"><img class="main" src="img/rf.jpg" alt="Officiating on stage at the Opera House opening" loading="lazy"><img class="sm" src="img/opera.jpg" alt="Lit walkway at the Opera House" loading="lazy"></div>
-    <div>
-      <div class="yr">2019</div>
-      <h3>Permaisuri Zarith Sofiah Opera House grand opening</h3>
-      <dl>
-        <div><dt>The brief</dt><dd>R&amp;F Group built the first opera house in Johor Bahru and needed an opening night to match it.</dd></div>
-        <div><dt>What we did</dt><dd>Event production for the grand opening ceremony.</dd></div>
-        <div><dt>On the day</dt><dd>An officiating ceremony with VIP guests on stage.</dd></div>
-      </dl>
-      <p class="who">Client: R&amp;F Group</p>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="pics"><img class="main" src="img/kerry1.jpg" alt="Kerry engagement day group photo" loading="lazy"><img class="sm" src="img/kerry2.jpg" alt="Packaging display at the Kerry engagement day" loading="lazy"></div>
-    <div>
-      <div class="yr">20 June 2019</div>
-      <h3>Kerry APMEA Quality &amp; Food Safety Engagement Day</h3>
-      <dl>
-        <div><dt>The brief</dt><dd>Kerry Ingredients invited clients from the Philippines, Indonesia, Thailand and Hong Kong to see their process up close and build trust in the brand.</dd></div>
-        <div><dt>What we did</dt><dd>Event planning, coordination, logistics, venue management and execution at DoubleTree by Hilton Johor Bahru.</dd></div>
-        <div><dt>On the day</dt><dd>Guests toured stations on safety, sustainability, clean label, packaging and food safety, all in one programme.</dd></div>
-      </dl>
-      <p class="who">Client: Kerry Ingredients (M) Sdn Bhd</p>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="pics"><img class="main" src="img/deepavali.jpg" alt="Umbrella canopy over the Little India street" loading="lazy"><img class="sm" src="img/fest2.jpg" alt="Festive performers on stage" loading="lazy"></div>
-    <div>
-      <div class="yr">2018</div>
-      <h3>Deepavali celebration at Little India Johor Bahru</h3>
-      <dl>
-        <div><dt>The brief</dt><dd>The Little India business community wanted to celebrate Deepavali and give thanks for a good year of business.</dd></div>
-        <div><dt>What we did</dt><dd>Festive decoration and the celebration programme in Little India.</dd></div>
-        <div><dt>On the day</dt><dd>The street turned into a canopy of colour for the festival.</dd></div>
-      </dl>
-      <p class="who">Location: Little India, Johor Bahru</p>
-    </div>
-  </article>
-
-  <div class="after" style="margin-top:80px"><p>Planning a launch, dinner or festive event? Get a draft run sheet in one minute.</p><a class="btn gel" href="#plan">Plan my event</a></div>
-</div></section>
-
-<section class="plan" id="plan"><div class="wrap">
-  <div class="head"><h2>Get your run sheet</h2><p class="lead">Every event we run follows a cue sheet. Pick your event and you get a draft programme with timings. Send it to our planners on WhatsApp and we reply with a quote.</p></div>
-  <div class="planner">
-    <form class="panel" id="pform" onsubmit="return false">
-      <div class="field"><span class="lbl" id="tlbl">Type of event</span>
-        <div class="types" role="group" aria-labelledby="tlbl" id="types"></div></div>
-      <div class="field row2">
-        <div><label for="date">Date</label><input type="date" id="date"></div>
-        <div><label for="start">Starts at</label><input type="time" id="start" value="19:00" step="900"></div>
-      </div>
-      <div class="field"><label for="guests">Guests</label>
-        <div class="range"><input type="range" id="guests" min="30" max="3000" step="10" value="300"><output id="gout" for="guests">300</output></div></div>
-      <div class="field"><label for="city">Where</label>
-        <select id="city"><option>Johor Bahru</option><option>Kuala Lumpur</option><option>Elsewhere in Johor</option><option>Other city</option></select></div>
-      <div class="field"><span class="lbl">We should also handle</span>
-        <div class="adds" id="adds">
-          <label><input type="checkbox" value="emcee" checked>Emcee</label>
-          <label><input type="checkbox" value="av" checked>Sound &amp; lighting</label>
-          <label><input type="checkbox" value="talent">Artists / performers</label>
-          <label><input type="checkbox" value="deco">Stage &amp; deco</label>
-          <label><input type="checkbox" value="fireworks">Fireworks</label>
-          <label><input type="checkbox" value="photo">Photo &amp; video</label>
-        </div></div>
-    </form>
-
-    <div class="sheet" aria-live="polite">
-      <div class="sheet-top">
-        <div><h3 id="stitle">Grand opening</h3><p id="smeta">300 guests, Johor Bahru</p></div>
-        <div class="count"><b id="days">--</b><span id="dlabel">days to go</span></div>
-      </div>
-      <ol class="cues" id="cues"></ol>
-      <div class="sheet-foot">
-        <a class="btn gel" href="#" id="send">Send this plan on WhatsApp</a>
-        <button class="btn ghost" type="button" id="copy">Copy</button>
-        <p class="note">Draft only. Our planners adjust timings to your venue and guests. <span class="lk" style="background:var(--gel);border-radius:4px;padding:1px 6px;font-weight:700;font-size:11.5px;color:var(--ink)">LK</span> marks what our crew handles.</p>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<section id="services" style="padding-top:0"><div class="wrap">
-  <h2>Services</h2>
-  <p class="lead">One team from first idea to teardown. No need to hire five vendors.</p>
-  <div class="svc-grid">
-    <div class="svc"><img src="img/mgmt.jpg" alt="Event crew at a car launch" loading="lazy"><div><h3>Event management</h3><p>Planning, permits, venue, logistics and running the day.</p></div></div>
-    <div class="svc"><img src="img/emcee.jpg" alt="Emcee hosting an event" loading="lazy"><div><h3>Emcee</h3><p>Hosts who keep the crowd engaged and the programme on time.</p></div></div>
-    <div class="svc"><img src="img/pa.jpg" alt="Concert stage with lighting rig" loading="lazy"><div><h3>Sound, lighting &amp; stage</h3><p>PA, screens and lighting from our 10,000+ in-house event tools.</p></div></div>
-    <div class="svc"><img src="img/talent.jpg" alt="Singer performing on stage" loading="lazy"><div><h3>Artists &amp; talent</h3><p>Singers, bands, dancers and celebrity bookings.</p></div></div>
-    <div class="svc"><img src="img/fab.jpg" alt="Fabricated festive light installation" loading="lazy"><div><h3>Fabrication &amp; decoration</h3><p>Our in-house art team designs and builds backdrops and sets.</p></div></div>
-    <div class="svc"><img src="img/fireworks.jpg" alt="Fireworks over a river" loading="lazy"><div><h3>Fireworks</h3><p>Countdowns, openings and finales.</p></div></div>
-  </div>
-</div></section>
-
-<section class="clients" id="clients"><div class="wrap">
-  <h2>Who we work with</h2>
-  <p class="lead" style="color:var(--mut2)">Malls, property developers, hotels, banks and global brands across Johor and KL.</p>
-  <div class="logos">
-    <div><img src="img/logo/komtar_jbcc_logo.png" alt="Komtar JBCC" loading="lazy"></div>
-    <div><img src="img/logo/desaru-coast.png" alt="Desaru Coast" loading="lazy"></div>
-    <div><img src="img/logo/rf.png" alt="R&amp;F" loading="lazy"></div>
-    <div><img src="img/logo/kerry.png" alt="Kerry" loading="lazy"></div>
-    <div><img src="img/logo/cimb.jpg" alt="CIMB" loading="lazy"></div>
-    <div><img src="img/logo/sunway.png" alt="Sunway" loading="lazy"></div>
-    <div><img src="img/logo/double_tree_logo_small.png" alt="DoubleTree by Hilton" loading="lazy"></div>
-    <div><img src="img/logo/hard-rock.png" alt="Hard Rock" loading="lazy"></div>
-    <div><img src="img/logo/setia.png" alt="S P Setia" loading="lazy"></div>
-    <div><img src="img/logo/uem.png" alt="UEM" loading="lazy"></div>
-    <div><img src="img/logo/marks-spencer.png" alt="Marks &amp; Spencer" loading="lazy"></div>
-    <div><img src="img/logo/harvey-norman.png" alt="Harvey Norman" loading="lazy"></div>
-    <div><img src="img/logo/touch-go.png" alt="Touch 'n Go" loading="lazy"></div>
-    <div><img src="img/logo/fortinet.png" alt="Fortinet" loading="lazy"></div>
-    <div><img src="img/logo/zouk.png" alt="Zouk" loading="lazy"></div>
-    <div><img src="img/logo/johor-fc.png" alt="Johor FC" loading="lazy"></div>
-  </div>
-  <div class="quotes">
-    <figure><blockquote>“The team is very committed and passionate to carry out all the events for us. We look forward to work more with LK Entertainment.”</blockquote><figcaption><b>Adeline Chng</b>Senior Marketing Manager, Komtar JBCC</figcaption></figure>
-    <figure><blockquote>“A very supportive team in our event in the park. Very committed and passionate.”</blockquote><figcaption><b>Affizal Abas</b>Senior Manager Show &amp; Entertainment, Adventure Waterpark Desaru Coast</figcaption></figure>
-    <figure><blockquote>“Engaged LK for more than 4 years. They keep expanding their scope and ideas, and provide reasonable prices that match our sales and marketing objectives.”</blockquote><figcaption><b>Owen Gwee</b>Assisting Marketing Manager, BRDB Sdn Bhd</figcaption></figure>
-  </div>
-</div></section>
-
-<section><div class="wrap team">
-  <img src="img/team.webp" alt="The LK Entertainment team" loading="lazy">
-  <div><h2>One crew, start to finish</h2><p class="lead">23 people across planning, art, production and talent. The planners who meet you are on site on the day, so nothing gets lost between teams.</p>
-  <p class="lead" style="margin-top:14px">Want to work in events? We hire experienced crew and interns.</p>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn gel" href="#plan">Plan with us</a><a class="btn ghost wa" data-msg="Hi LK, I'd like to apply for a job / internship in your events team." href="#">Join the team</a></div></div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap faq">
-  <div><h2>Questions</h2><p class="lead">What clients ask before they book.</p></div>
-  <div>
-    <details open><summary>How much does an event cost?</summary><p>It depends on the guests, venue and services. Send us your run sheet from this page and our planners reply with a no-obligation quote.</p></details>
-    <details><summary>What do you handle on the day?</summary><p>Arrivals, registration, venue, permits, police and fire safety, security, transport, the stage programme and teardown. Your planner is on site the whole time.</p></details>
-    <details><summary>Do you work outside Johor Bahru?</summary><p>Yes. We have our HQ in Johor Bahru and a branch in Kuala Lumpur, and we run events across Malaysia.</p></details>
-    <details><summary>Are services charged separately?</summary><p>Some are included in the price and some are charged separately. Your planner gives you a no-obligation quote based on what you need.</p></details>
-    <details><summary>What is event marketing?</summary><p>Using an event to promote your business. We publicise it ahead of time so the right people turn up and remember why they came.</p></details>
-  </div>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
-  <h2>Tell us about your event</h2>
-  <div class="offices">
-    <div class="office"><h3>Johor Bahru HQ</h3><p>No 37, Jalan Sutera Merah 3, Taman Sutera, 81200 Johor Bahru</p><p><a href="tel:+60167640795">+60 16-764 0795</a><br><a href="mailto:Lye@lkevent.co">Lye@lkevent.co</a></p></div>
-    <div class="office"><h3>Kuala Lumpur</h3><p>B1-18-6, Soho Suites KLCC, Jalan Perak, 50450 Kuala Lumpur</p><p><a href="tel:+60122612886">+60 12-261 2886</a><br><a href="mailto:Lynn@lkevent.co">Lynn@lkevent.co</a></p></div>
-    <iframe title="Map of LK Entertainment Johor Bahru HQ" loading="lazy" src="https://maps.google.com/maps?q=37%20Jalan%20Sutera%20Merah%203%20Taman%20Sutera%2081200%20Johor%20Bahru&z=15&output=embed"></iframe>
-  </div>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn dark wa" data-msg="Hi LK, I'd like to discuss an event." href="#">WhatsApp us</a><a class="btn dark" href="#plan" style="background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)">Build a run sheet first</a></div>
-</div></section>
-</main>
-
-<footer><div class="wrap"><span>© LK Entertainment Marketing (M) Sdn Bhd. Photos: LK Entertainment.</span><span>Sample site by Hitesh</span></div></footer>
-
-<a class="wa-float wa" href="#" data-msg="Hi LK, I'd like to ask about an event." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
-<div class="toast" id="toast" role="status"></div>
-
-<script>
-const WA='60167640795';
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const wa=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
-$$('a.wa').forEach(a=>{a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'});
-
-// house lights down, spot up
-requestAnimationFrame(()=>setTimeout(()=>document.documentElement.classList.add('lights'),60));
-const hero=$('.hero');
-if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
-}
-
-// local time in Johor Bahru
-const clock=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-MY',{timeZone:'Asia/Kuala_Lumpur',hour:'numeric',minute:'2-digit'});
-clock();setInterval(clock,30000);
-
-// count up when the numbers come into view
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();
-  const step=t=>{const p=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-US')+(p===1?s:'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$$('[data-n]').forEach(el=>io.observe(el));
-
-// work filter
-$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;
-  $$('#grid .tile').forEach(t=>t.classList.toggle('hide',f!=='all'&&t.dataset.t!==f))});
-
-// run sheet planner: [minutes after start, title, note, handled-by-service]
-const T={
- opening:{n:'Grand opening',p:-30,c:[[-30,'Guest arrival & registration','Welcome desk, photo wall','deco'],[0,'Emcee welcome','Programme opens','emcee'],[10,'Lion dance performance','Blessing for the new business','talent'],[25,'VIP speech','Owner or guest of honour'],[40,'Launching gimmick','Stage reveal with lights and effects','av'],[50,'Ribbon cutting & toast','Media photos','photo'],[60,'Fireworks finale','','fireworks'],[65,'Refreshments & tour','Guests explore the space']]},
- concert:{n:'Concert',p:-60,c:[[-60,'Doors open','Ticket scan and crowd flow'],[0,'Opening act','Warm-up performance','talent'],[30,'Emcee on stage','Sponsor thank-yous','emcee'],[40,'Headline set','Full lighting and screen show','av'],[130,'Encore',''],[145,'Fireworks finale','','fireworks'],[150,'Crowd exit','Safe dispersal with security']]},
- dinner:{n:'Annual dinner',p:-45,c:[[-45,'Cocktail & arrival','Photo wall and welcome drinks','photo'],[0,'Opening video & emcee','Theme intro','emcee'],[15,'CEO speech','Year in review'],[25,'Dinner served','Live band during courses','talent'],[75,'Awards night','Long service and top performers','av'],[110,'Lucky draw','Prizes on stage'],[135,'Toast & closing','Group photo','photo'],[145,'Fireworks finale','','fireworks']]},
- corporate:{n:'Conference',p:-45,c:[[-45,'Registration','Name tags and seating'],[0,'Opening address','Emcee and organiser','emcee'],[15,'Keynote','Slides on LED screen','av'],[60,'Tea break & networking','Sponsor booths'],[90,'Panel session','Mics for Q&A','av'],[150,'Closing & group photo','','photo']]},
- roadshow:{n:'Roadshow',p:-90,c:[[-90,'Booth setup at venue','Backdrop and product display','deco'],[0,'Activation opens','Games and sampling'],[60,'Emcee stage show','Product demo for shoppers','emcee'],[120,'Performance','Crowd puller','talent'],[180,'Lucky draw','Collect leads for sales'],[240,'Closing & teardown','']]},
- festive:{n:'Festive event',p:-60,c:[[-60,'Deco & stalls ready','Festive set-up','deco'],[0,'Crowd warm-up','Emcee and music','emcee'],[20,'Cultural performance','Dance or lion dance','talent'],[50,'Activities & lucky draw','Family games'],[90,'Festive feast','Food stalls open'],[120,'Finale show','Lights and music','av'],[135,'Fireworks','','fireworks']]},
- run:{n:'Charity run',p:-60,c:[[-60,'Runner check-in','Race kit and bag drop'],[-20,'Warm-up session','On-stage instructor','emcee'],[0,'Flag-off','VIP flags off the first wave'],[15,'Water stations open','Every 2.5 km'],[45,'Finishers arrive','Medals and recovery drinks','photo'],[90,'Prize giving','Top finishers and cheque handover','av']]}
-};
-const order=['opening','concert','dinner','corporate','roadshow','festive','run'];
-let type='opening';
-$('#types').innerHTML=order.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===type}">${T[k].n}</button>`).join('');
-$$('#types button').forEach(b=>b.onclick=()=>{type=b.dataset.k;$$('#types button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-const d=new Date();d.setDate(d.getDate()+45);$('#date').value=d.toISOString().slice(0,10);$('#date').min=new Date().toISOString().slice(0,10);
-const fmt=m=>{m=(m%1440+1440)%1440;const h=Math.floor(m/60),mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?' am':' pm')};
-let lines=[];
-function render(){
-  const t=T[type],adds=$$('#adds input:checked').map(i=>i.value),g=+$('#guests').value,city=$('#city').value;
-  const [hh,mi]=($('#start').value||'19:00').split(':').map(Number),s0=hh*60+mi;
-  $('#gout').textContent=g.toLocaleString('en-US');
-  const cues=t.c.filter(c=>c[3]!=='fireworks'||adds.includes('fireworks'));
-  $('#stitle').textContent=t.n;$('#smeta').textContent=g.toLocaleString('en-US')+' guests, '+city;
-  const dv=$('#date').value?Math.ceil((new Date($('#date').value+'T00:00')-new Date().setHours(0,0,0,0))/864e5):null;
-  $('#days').textContent=dv==null?'--':Math.max(0,dv);$('#dlabel').textContent=dv===1?'day to go':'days to go';
-  lines=cues.map(c=>fmt(s0+c[0])+'  '+c[1]);
-  $('#cues').innerHTML=cues.map((c,i)=>`<li style="animation-delay:${i*45}ms"><time>${fmt(s0+c[0])}</time><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t"><b>${c[1]}</b>${c[3]&&adds.includes(c[3])?'<span class="lk">LK</span>':''}${c[2]?'<small>'+c[2]+'</small>':''}</span></li>`).join('');
-  const names={emcee:'Emcee',av:'Sound & lighting',talent:'Artists',deco:'Stage & deco',fireworks:'Fireworks',photo:'Photo & video'};
-  const msg=`Hi LK, I'd like a quote for this event:\n\nEvent: ${t.n}\nDate: ${$('#date').value?new Date($('#date').value+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'not fixed'}\nStart: ${fmt(s0)}\nGuests: ${g}\nWhere: ${city}\nPlease handle: ${adds.map(a=>names[a]).join(', ')||'just planning'}\n\nDraft run sheet:\n${lines.join('\n')}`;
-  $('#send').href=wa(msg);$('#send').target='_blank';$('#send').rel='noopener';$('#send').dataset.msg=msg;
-}
-['date','start','guests','city'].forEach(id=>$('#'+id).addEventListener('input',render));
-$('#adds').addEventListener('change',render);
-$('#copy').onclick=()=>navigator.clipboard.writeText($('#send').dataset.msg).then(()=>toast('Run sheet copied'),()=>toast('Copy not allowed here'));
-render();
-</script>
-</body>
-</html>
+<section class="pad"><div class="wrap">
+<h2 class="disp h-m split" style="margin-bottom:40px">Trusted by the brands of Johor</h2></div><div class="logos"><div class="tr"><img src="img/logo/komtar_jbcc_logo.png" alt="" loading="lazy"><img src="img/logo/desaru-coast.png" alt="" loading="lazy"><img src="img/logo/rf.png" alt="" loading="lazy"><img src="img/logo/kerry.png" alt="" loading="lazy"><img src="img/logo/cimb.jpg" alt="" loading="lazy"><img src="img/logo/sunway.png" alt="" loading="lazy"><img src="img/logo/double_tree_logo_small.png" alt="" loading="lazy"><img src="img/logo/hard-rock.png" alt="" loading="lazy"><img src="img/logo/setia.png" alt="" loading="lazy"><img src="img/logo/uem.png" alt="" loading="lazy"><img src="img/logo/marks-spencer.png" alt="" loading="lazy"><img src="img/logo/harvey-norman.png" alt="" loading="lazy"><img src="img/logo/touch-go.png" alt="" loading="lazy"><img src="img/logo/fortinet.png" alt="" loading="lazy"><img src="img/logo/zouk.png" alt="" loading="lazy"><img src="img/logo/johor-fc.png" alt="" loading="lazy"><img src="img/logo/komtar_jbcc_logo.png" alt="" loading="lazy"><img src="img/logo/desaru-coast.png" alt="" loading="lazy"><img src="img/logo/rf.png" alt="" loading="lazy"><img src="img/logo/kerry.png" alt="" loading="lazy"><img src="img/logo/cimb.jpg" alt="" loading="lazy"><img src="img/logo/sunway.png" alt="" loading="lazy"><img src="img/logo/double_tree_logo_small.png" alt="" loading="lazy"><img src="img/logo/hard-rock.png" alt="" loading="lazy"><img src="img/logo/setia.png" alt="" loading="lazy"><img src="img/logo/uem.png" alt="" loading="lazy"><img src="img/logo/marks-spencer.png" alt="" loading="lazy"><img src="img/logo/harvey-norman.png" alt="" loading="lazy"><img src="img/logo/touch-go.png" alt="" loading="lazy"><img src="img/logo/fortinet.png" alt="" loading="lazy"><img src="img/logo/zouk.png" alt="" loading="lazy"><img src="img/logo/johor-fc.png" alt="" loading="lazy"></div></div>
+<div class="wrap"><div class="quotes">
+<figure class="rise"><blockquote>“The team is very committed and passionate to carry out all the events for us. We look forward to work more with LK Entertainment.”</blockquote><figcaption><b>Adeline Chng</b>Senior Marketing Manager, Komtar JBCC</figcaption></figure>
+<figure class="rise"><blockquote>“A very supportive team in our event in the park. Very committed and passionate.”</blockquote><figcaption><b>Affizal Abas</b>Senior Manager Show &amp; Entertainment, Adventure Waterpark Desaru Coast</figcaption></figure>
+<figure class="rise"><blockquote>“Engaged LK for more than 4 years. They keep expanding scope and ideas, at reasonable prices that match our sales and marketing objectives.”</blockquote><figcaption><b>Owen Gwee</b>Assisting Marketing Manager, BRDB Sdn Bhd</figcaption></figure>
+</div></div></section></main>
+<section class="fcta pad"><div class="wrap">
+<h2 class="disp split">Let's run your show</h2>
+<div class="row"><p class="lead">Tell us the date, the guests and the kind of night you want. Our planners reply on WhatsApp with a plan and a no-obligation quote.</p>
+<a class="magnet" data-wa="Hi LK, I'd like to discuss an event.">WhatsApp<br>our planners</a></div>
+</div></section><footer><div class="wrap">
+<div><a class="logo" href="index.html" style="color:#fff"><i>LK</i>LK ENTERTAINMENT</a><p style="margin-top:14px;max-width:34ch">Event management and marketing in Johor Bahru and Kuala Lumpur. More than 10 years, 1528 events.</p></div>
+<div><h4>Pages</h4><a href="index.html">Home</a><br><a href="events.html">Events</a><br><a href="case-studies.html">Case studies</a><br><a href="services.html">Services</a><br><a href="contact.html">Contact</a><br></div>
+<div><h4>Johor Bahru HQ</h4><a href="tel:+60167640795">+60 16-764 0795</a><br><a href="mailto:Lye@lkevent.co">Lye@lkevent.co</a></div>
+<div><h4>Kuala Lumpur</h4><a href="tel:+60122612886">+60 12-261 2886</a><br><a href="mailto:Lynn@lkevent.co">Lynn@lkevent.co</a></div>
+<div class="bot"><span>© LK Entertainment Marketing (M) Sdn Bhd. Photos: LK Entertainment.</span><span>Sample site by Hitesh</span></div>
+</div></footer>
+<a class="wa-f" data-wa="Hi LK, I'd like to ask about an event." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<div class="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/site.js"></script>
+</body></html>
