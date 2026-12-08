@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sierra Glow Johor | Johor Bahru</title>
+<meta name="description" content="Sierra Glow Johor: Premium car care across Malaysia. Johor Bahru.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1000&h=1200&fit=crop&q=72&auto=format">
+<style>
+:root{--bg:#0F1114;--ink:#F2F3F5;--acc:#E8452C;--acc2:#9AA3AE;--soft:#1D2127;--card:#191d23;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Archivo',Georgia,serif;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.ribbon{background:var(--acc);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--acc2);width:0;z-index:50}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px;gap:16px}
+.logo{font-family:'Archivo',serif;font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;gap:22px;font-size:15px;font-weight:500}.links a{text-decoration:none;opacity:.8}.links a:hover{opacity:1}
+@media(max-width:820px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:600;border:0;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 35%,transparent)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid currentColor}
+.btn.wa{background:#1DA851}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 0 80px}
+.chip{display:inline-flex;gap:10px;align-items:center;background:var(--soft);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.chip b{color:var(--acc2)}
+.hero h1{font-size:clamp(42px,6.4vw,82px);margin:20px 0}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero p.lead{font-size:19px;max-width:32em;opacity:.82;margin-bottom:28px;animation:fade 1s .5s both}
+.cta{display:flex;gap:12px;flex-wrap:wrap;animation:fade 1s .7s both}
+.hero-img{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;clip-path:inset(0 0 100% 0 round 32px);animation:wipe 1.2s .2s cubic-bezier(.7,0,.2,1) forwards}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);animation:settle 2s .2s cubic-bezier(.2,.8,.2,1) forwards}
+.live{position:absolute;left:18px;bottom:18px;right:18px;background:color-mix(in srgb,#000 45%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.live b{font-size:24px;font-family:'Archivo',serif}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:6px;animation:pl 2s infinite}
+@keyframes rise{to{transform:none}}@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+@keyframes wipe{to{clip-path:inset(0 0 0 0 round 32px)}}@keyframes settle{to{transform:scale(1)}}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}}
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marq div{display:inline-flex;gap:46px;animation:mq 28s linear infinite;font-family:'Archivo',serif;font-size:26px}
+.marq span::after{content:"✦";margin-left:46px;color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 0}.title{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px}.intro{opacity:.75;max-width:40em;margin-bottom:36px;font-size:17px}
+/* tool */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.tool>*{min-width:0}
+@media(max-width:860px){.tool{grid-template-columns:1fr}}
+.lbl{font-weight:700;font-size:14px;margin:0 0 8px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.opt{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;transition:all .2s}
+.opt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+input[type=text],input[type=number],input[type=date],input[type=tel],select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);margin-bottom:16px}
+input[type=range]{width:100%;accent-color:var(--acc);margin-bottom:6px}
+.out{background:var(--soft);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.big{font-family:'Archivo',serif;font-size:clamp(40px,5vw,60px);line-height:1;color:var(--acc)}
+.small{font-size:13px;opacity:.65}
+.rec{background:var(--card);border-radius:14px;padding:14px 16px;border-left:4px solid var(--acc);animation:fade .4s both}
+.rec b{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* body map */
+.body svg{width:100%;max-width:300px;display:block;margin:auto}
+.zone{fill:var(--soft);stroke:var(--acc);stroke-width:1.5;cursor:pointer;transition:fill .2s}
+.zone:hover,.zone.on{fill:var(--acc)}
+.fig{fill:color-mix(in srgb,var(--ink) 8%,transparent)}
+/* before/after */
+.ba{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .before{filter:grayscale(.6) brightness(.75) contrast(.85) blur(.6px)}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;pointer-events:none}
+.ba .line::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.ba .tg{position:absolute;top:12px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700}
+/* booking */
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scroll-snap-type:x mandatory}
+.day{flex:0 0 68px;border:1.5px solid var(--line);border-radius:16px;padding:10px 0;text-align:center;background:transparent;scroll-snap-align:start}
+.day b{display:block;font-size:22px;font-family:'Archivo',serif}.day small{font-size:12px;opacity:.7}
+.day[aria-pressed=true],.slot[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:9px 0;background:transparent;font-weight:600;font-size:14px}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;overflow:hidden;transition:transform .3s}
+.card:hover{transform:translateY(-4px)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--acc) 18%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card .i{font-family:'Archivo',serif;font-size:15px;color:var(--acc);font-weight:700}
+.card h3{font-size:22px;margin:8px 0}.card p{opacity:.72;font-size:15px}
+.card a{display:inline-block;margin-top:12px;font-weight:700;color:var(--acc);text-decoration:none}
+@media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+/* proof */
+.proof{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;background:var(--ink);color:var(--bg);border-radius:36px;padding:clamp(30px,5vw,64px)}
+.proof .n{font-family:'Archivo',serif;font-size:clamp(90px,12vw,150px);line-height:.85;color:var(--acc)}
+.proof h2{font-size:clamp(28px,3.4vw,42px)}.proof p{opacity:.75;margin:10px 0 20px}
+.proof .btn{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){.proof{grid-template-columns:1fr}}
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:230px;gap:12px}
+.gal div{overflow:hidden;border-radius:20px}.gal div:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.gal.in img{transform:scale(1)}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.gal div:first-child{grid-column:span 2;grid-row:auto}}
+/* faq + visit */
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--acc);font-size:24px;transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{opacity:.75;margin-top:10px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:30px}.visit iframe{width:100%;min-height:360px;border:0;border-radius:24px}
+@media(max-width:820px){.hero,.visit{grid-template-columns:1fr}}
+footer{padding:40px 0 90px;text-align:center;opacity:.7;font-size:14px}
+.fwa{position:fixed;right:18px;bottom:18px;background:#1DA851;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:30}
+.fwa svg{width:30px;height:30px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;z-index:40;transition:transform .35s}
+.toast.show{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .w>span{transform:none}.hero-img{clip-path:none}.hero-img img{transform:none}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div id="bar"></div>
+<div class="ribbon">Free sample website made for Sierra Glow Johor by Hitesh. Prices and photos are samples, your real ones go in the final version.</div>
+<nav><div class="wrap"><div class="logo">Sierra Glow Johor</div>
+<div class="links"><a href="#tool">Build your package</a><a href="#book">Book</a><a href="#services">Services</a><a href="#visit">Visit</a></div>
+<a class="btn wa" data-wa="Hi Sierra Glow Johor, I'd like to ask something." href="#">WhatsApp</a></div></nav>
+
+<div class="wrap"><header class="hero">
+ <div>
+  <span class="chip"><b>★★★★★</b> 4.9 on Google, 51 reviews</span>
+  <h1><span class="w"><span style="animation-delay:0ms">Premium</span></span> <span class="w"><span style="animation-delay:70ms">car</span></span> <span class="w"><span style="animation-delay:140ms">care</span></span> <span class="w"><span style="animation-delay:210ms">across</span></span> <span class="w"><span style="animation-delay:280ms">Malaysia</span></span></h1>
+  <p class="lead">Sierra Glow Johor in Johor Bahru. Ceramic coating, Paint protection film, Interior detailing and more. Plan, price and book right here, and we reply on WhatsApp.</p>
+  <div class="cta"><a class="btn" href="#tool">Build your package</a><a class="btn ghost" href="#book">Book your car in</a></div>
+ </div>
+ <div class="hero-img"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1000&h=1200&fit=crop&q=72&auto=format" alt="Sierra Glow Johor">
+  <div class="live"><div><span class="pulse"></span>Now in Johor Bahru<br><b id="clock">--:--</b></div><div style="text-align:right">Reply on<br><b>WhatsApp</b></div></div></div>
+</header></div>
+
+<div class="marq" aria-hidden="true"><div><span>Ceramic coating</span><span>Paint protection film</span><span>Interior detailing</span><span>Paint correction</span><span>Car wash &amp; polish</span><span>Window tint</span><span>Ceramic coating</span><span>Paint protection film</span><span>Interior detailing</span><span>Paint correction</span><span>Car wash &amp; polish</span><span>Window tint</span></div></div>
+
+<section id="tool"><div class="wrap"><h2 class="title rv">Build your package</h2><p class="intro rv">Choose your car size and the services you want. The total updates as you go.</p><div class="tool rv" id="toolBox"></div></div></section>
+
+<section id="book" style="padding-top:0"><div class="wrap"><h2 class="title rv">Book your car in</h2><p class="intro rv">Pick a day and time. Your request goes to us on WhatsApp and we confirm it.</p>
+ <div class="tool rv"><div><span class="lbl">Day</span><div class="days" id="days"></div><span class="lbl">Time</span><div class="slots" id="slots"></div></div>
+ <div class="out"><span class="lbl">Your details</span><input type="text" id="bname" placeholder="Your name"><select id="bsvc"><option>Ceramic coating</option><option>Paint protection film</option><option>Interior detailing</option><option>Paint correction</option><option>Car wash &amp; polish</option><option>Window tint</option></select>
+ <div id="bsum" class="small">Choose a day and time.</div><button class="btn wa" id="bgo">Send booking request</button></div></div>
+</div></section>
+
+<section id="services" style="padding-top:0"><div class="wrap"><h2 class="title rv">What we do</h2><p class="intro rv">Tap any service to ask us about it on WhatsApp.</p><div class="grid">
+<div class="card rv" style="transition-delay:0ms"><div class="i">01</div><h3>Ceramic coating</h3><p>Ask about price, timing and what's included.</p><a href="#" data-wa="Hi Sierra Glow Johor, can you tell me about Ceramic coating?">Ask about this</a></div>
+<div class="card rv" style="transition-delay:70ms"><div class="i">02</div><h3>Paint protection film</h3><p>Ask about price, timing and what's included.</p><a href="#" data-wa="Hi Sierra Glow Johor, can you tell me about Paint protection film?">Ask about this</a></div>
+<div class="card rv" style="transition-delay:140ms"><div class="i">03</div><h3>Interior detailing</h3><p>Ask about price, timing and what's included.</p><a href="#" data-wa="Hi Sierra Glow Johor, can you tell me about Interior detailing?">Ask about this</a></div>
+<div class="card rv" style="transition-delay:210ms"><div class="i">04</div><h3>Paint correction</h3><p>Ask about price, timing and what's included.</p><a href="#" data-wa="Hi Sierra Glow Johor, can you tell me about Paint correction?">Ask about this</a></div>
+<div class="card rv" style="transition-delay:280ms"><div class="i">05</div><h3>Car wash &amp; polish</h3><p>Ask about price, timing and what's included.</p><a href="#" data-wa="Hi Sierra Glow Johor, can you tell me about Car wash &amp; polish?">Ask about this</a></div>
+<div class="card rv" style="transition-delay:350ms"><div class="i">06</div><h3>Window tint</h3><p>Ask about price, timing and what's included.</p><a href="#" data-wa="Hi Sierra Glow Johor, can you tell me about Window tint?">Ask about this</a></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="proof rv"><div class="n">4.9</div><div><h2>Rated 4.9 from 51 Google reviews.</h2><p>Read what customers say about Sierra Glow Johor.</p><a class="btn" href="https://www.google.com/search?q=Sierra%20Glow%20Johor%20Johor%20Bahru%20reviews" target="_blank" rel="noopener">Read the reviews</a></div></div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><h2 class="title rv">A look inside</h2><div class="gal rv" id="gal"><div><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=900&h=700&fit=crop&q=72&auto=format" alt="" loading="lazy"></div><div><img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=900&h=700&fit=crop&q=72&auto=format" alt="" loading="lazy"></div><div><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=900&h=700&fit=crop&q=72&auto=format" alt="" loading="lazy"></div><div><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=900&h=700&fit=crop&q=72&auto=format" alt="" loading="lazy"></div><div><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=900&h=700&fit=crop&q=72&auto=format" alt="" loading="lazy"></div></div></div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+ <div><h2 class="title rv">Questions</h2><div id="faq"></div>
+ <p style="margin-top:26px;font-size:17px"><b>Sierra Glow Johor</b><br>384, Jalan Tebrau 80250 Kampung Kurnia Johor</p>
+ <div class="cta" style="margin-top:16px"><a class="btn wa" data-wa="Hi Sierra Glow Johor, I'd like to visit." href="#">WhatsApp us</a><a class="btn ghost" href="tel:+60163423313">Call +60163423313</a></div></div>
+ <iframe class="rv" loading="lazy" src="https://www.google.com/maps?q=Sierra%20Glow%20Johor%2C%20384%2C%20Jalan%20Tebrau%2080250%20Kampung%20Kurnia%20Johor&output=embed" title="Map"></iframe>
+</div></section>
+<footer>© 2026 Sierra Glow Johor, Johor Bahru. Sample site by Hitesh.</footer>
+<a class="fwa" data-wa="Hi Sierra Glow Johor, I found your website." href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg></a>
+<div class="toast" id="toast"></div>
+<script>const C={"name":"Sierra Glow Johor","wa":"60163423313","cur":"RM","tz":"Asia/Kuala_Lumpur","mult":1,"tool":"auto","services":["Ceramic coating","Paint protection film","Interior detailing","Paint correction","Car wash & polish","Window tint"],"city":"Johor Bahru","photos":["https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=900&h=700&fit=crop&q=72&auto=format","https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=900&h=700&fit=crop&q=72&auto=format","https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=900&h=700&fit=crop&q=72&auto=format","https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=900&h=700&fit=crop&q=72&auto=format","https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=900&h=700&fit=crop&q=72&auto=format"]};</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const link=t=>'https://wa.me/'+C.wa+'?text='+encodeURIComponent(t);
+const send=t=>window.open(link(t),'_blank','noopener');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)};
+const money=v=>{const x=v*C.mult;return C.cur+' '+(x<200?Math.round(x):Math.round(x/10)*10).toLocaleString()};
+$$('[data-wa]').forEach(a=>{a.href=link(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+// live clock in their city
+const clk=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:C.tz,hour:'numeric',minute:'2-digit'});clk();setInterval(clk,20000);
+// scroll progress + reveal + card spotlight
+addEventListener('scroll',()=>{$('#bar').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+$$('.rv').forEach(e=>io.observe(e));
+$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+// option-chip helper: single or multi select
+function chips(el,list,multi,cb){el.innerHTML=list.map((o,i)=>'<button type="button" class="opt" aria-pressed="'+(!multi&&i===0)+'">'+o+'</button>').join('');
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;if(multi)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');else{el.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')}cb&&cb()};}
+const picked=el=>[...el.querySelectorAll('.opt[aria-pressed=true]')].map(b=>b.textContent);
+const countUp=(el,to)=>{const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/500);el.textContent=money(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+/* ---------- booking calendar ---------- */
+let bDay=null,bSlot=null;
+(function(){const days=$('#days'),out=[];for(let i=1;i<=14;i++){const d=new Date(Date.now()+i*864e5);out.push('<button type="button" class="day" aria-pressed="false" data-d="'+d.toDateString()+'"><small>'+d.toLocaleDateString('en-US',{weekday:'short'})+'</small><b>'+d.getDate()+'</b><small>'+d.toLocaleDateString('en-US',{month:'short'})+'</small></button>')}
+days.innerHTML=out.join('');days.onclick=e=>{const b=e.target.closest('.day');if(!b)return;$$('.day').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');bDay=b.dataset.d;sum()};
+$('#slots').innerHTML=['10:00','11:00','12:00','14:00','15:00','16:00','17:00','18:00'].map(s=>'<button type="button" class="slot" aria-pressed="false">'+s+'</button>').join('');
+$('#slots').onclick=e=>{const b=e.target.closest('.slot');if(!b)return;$$('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');bSlot=b.textContent;sum()};
+const sum=()=>$('#bsum').textContent=bDay&&bSlot?'Request: '+$('#bsvc').value+' on '+bDay+' at '+bSlot:'Choose a day and time.';
+$('#bsvc').onchange=sum;
+$('#bgo').onclick=()=>{if(!bDay||!bSlot)return toast('Pick a day and a time first');send('Hi '+C.name+', I would like to book '+$('#bsvc').value+' on '+bDay+' at '+bSlot+'.'+($('#bname').value?' My name is '+$('#bname').value+'.':''))};})();
+
+/* ---------- FAQ (per business type) ---------- */
+const FAQ={
+ physio:[['Do I need a doctor referral?','No, you can book an assessment directly. Bring any scans or reports you have.'],['How many sessions will I need?','It depends on the problem. After the first assessment we give you a clear plan.'],['Is pilates safe during pregnancy?','Pre and post natal sessions are adapted to each stage. Tell us how far along you are when booking.']],
+ skin:[['Is the first consultation needed?','Yes. We check your skin first, so the treatment fits you.'],['Is there downtime?','Most treatments have little or no downtime. We explain this at your consultation.'],['How do I book?','Use the booking calendar or WhatsApp us. We confirm your slot by message.']],
+ auto:[['How long does ceramic coating take?','Usually one to two days, depending on the paint condition.'],['Can I wait while you work?','For washes and interior cleans, yes. For coating we keep the car longer.'],['Do you offer maintenance plans?','Ask us on WhatsApp for a plan that keeps your coating looking new.']],
+ catering:[['How early should I book?','For big events, two to three weeks ahead is best. For office lunches, a few days.'],['Do you cater for dietary needs?','Tell us about vegetarian, halal or allergy needs and we plan around them.'],['Is setup included?','Ask us about buffet setup and staff for your event.']],
+ kids:[['Can I visit before enrolling?','Yes, book a school tour with the calendar and meet the teachers.'],['What ages do you take?','Use the age checker above to see which class fits your child.'],['Are meals provided?','Ask us about the daily menu during your tour.']],
+ training:[['Do I need experience?','Most courses start from the basics. Tell us your background and we suggest a level.'],['Are classes on weekends?','Ask us about weekday and weekend batches for your course.'],['Do I get a certificate?','Yes, ask us which certificate comes with your course.']],
+ event:[['How early should we start planning?','For big events, one to three months is ideal. Smaller events can be faster.'],['Do you handle everything?','From stage and sound to emcee and decor, tell us what you need.'],['Can we see past events?','Ask us on WhatsApp and we will share photos and videos.']],
+ yacht:[['How many people can come?','Tell us your group size and we suggest the right boat.'],['Can we bring our own food?','Ask us about catering or bringing your own.'],['What if the weather is bad?','We will contact you and move your trip to another day.']],
+ furniture:[['Can you make custom sizes?','Yes, send us your room size and we make it to fit.'],['How long does it take?','Ask us for the timeline for your piece. Custom work takes longer than stock.'],['Do you deliver?','Ask us about delivery and setup in your area.']],
+ estate:[['Do you charge buyers?','Ask our agents about fees for your case.'],['Can you help me sell?','Yes, ask for a free valuation of your home.'],['Can I view at weekends?','Yes, send us a time that suits you.']],
+ enquiry:[['How fast do you reply?','We reply on WhatsApp during business hours.'],['Can I visit?','Yes, see the map and send us a message first.'],['How do I book?','Use the booking calendar above.']]};
+$('#faq').innerHTML=(FAQ[C.tool]||FAQ.enquiry).map(q=>'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('');
+
+/* ---------- the special tool ---------- */
+const T=$('#toolBox');
+const TOOLS={
+physio(){const Z={Neck:['Stiff neck','Desk posture pain','Headaches from tension'],Shoulder:['Frozen shoulder','Rotator cuff strain','Sports shoulder pain'],'Upper back':['Posture pain','Muscle knots'],'Lower back':['Sciatica','Slipped disc pain','Lower back strain'],Elbow:['Tennis elbow','Golfer\'s elbow'],Hip:['Hip pain','Post natal pelvic pain'],Knee:['Runner\'s knee','Ligament injury','After knee surgery'],Foot:['Plantar fasciitis','Ankle sprain']};
+ T.innerHTML='<div class="body"><svg viewBox="0 0 200 360"><circle class="fig" cx="100" cy="34" r="24"/><rect class="fig" x="66" y="64" width="68" height="120" rx="26"/><rect class="fig" x="38" y="70" width="22" height="110" rx="11"/><rect class="fig" x="140" y="70" width="22" height="110" rx="11"/><rect class="fig" x="70" y="180" width="26" height="160" rx="13"/><rect class="fig" x="104" y="180" width="26" height="160" rx="13"/>'+
+ [['Neck',100,62],['Shoulder',58,76],['Shoulder',142,76],['Upper back',100,100],['Lower back',100,160],['Elbow',49,126],['Elbow',151,126],['Hip',83,190],['Hip',117,190],['Knee',83,262],['Knee',117,262],['Foot',83,334],['Foot',117,334]].map(z=>'<circle class="zone" data-z="'+z[0]+'" cx="'+z[1]+'" cy="'+z[2]+'" r="11"><title>'+z[0]+'</title></circle>').join('')+'</svg><p class="small" style="text-align:center">Tap a dot</p></div><div class="out" id="po"><span class="lbl">Pick an area on the body</span><div class="small">We will show what usually helps.</div></div>';
+ T.querySelector('svg').onclick=e=>{const z=e.target.dataset.z;if(!z)return;$$('.zone').forEach(c=>c.classList.toggle('on',c.dataset.z===z));
+  $('#po').innerHTML='<span class="lbl">'+z+'</span>'+Z[z].map(c=>'<div class="rec"><b>'+c+'</b><span class="small">Assessment, hands-on treatment and home exercises</span></div>').join('')+'<button class="btn wa" id="pgo">Book a '+z.toLowerCase()+' assessment</button>';
+  $('#pgo').onclick=()=>send('Hi '+C.name+', I have '+z.toLowerCase()+' pain and would like to book an assessment.')}},
+skin(){const R={Acne:['Acne facial','Blue light therapy','Chemical peel'],'Acne scars':['Fractional laser','Microneedling','Subcision'],Pigmentation:['Pico laser','Brightening peel','Melasma programme'],'Fine lines':['Skin booster','RF lifting','Collagen facial'],'Dull skin':['HydraFacial','Vitamin infusion','Glow peel'],'Unwanted hair':['Diode laser hair removal'],'Large pores':['Carbon laser peel','Pore refining facial']};
+ T.innerHTML='<div><span class="lbl">My concerns (pick any)</span><div class="opts" id="sc"></div><span class="lbl">Skin type</span><div class="opts" id="st"></div></div><div class="out" id="so"><span class="lbl">Suggested for you</span><div class="small">Pick a concern to see suggestions.</div></div>';
+ const upd=()=>{const c=picked($('#sc'));if(!c.length){$('#so').innerHTML='<span class="lbl">Suggested for you</span><div class="small">Pick a concern to see suggestions.</div>';return}
+  $('#so').innerHTML='<span class="lbl">Suggested for '+picked($('#st'))[0].toLowerCase()+' skin</span>'+c.map(x=>'<div class="rec"><b>'+x+'</b><span class="small">'+R[x].join(', ')+'</span></div>').join('')+'<div class="small">Final plan is decided at your consultation.</div><button class="btn wa" id="sgo">Book a consultation</button>';
+  $('#sgo').onclick=()=>send('Hi '+C.name+', I have '+picked($('#st'))[0].toLowerCase()+' skin and want help with: '+c.join(', ')+'. Can I book a consultation?')};
+ chips($('#sc'),Object.keys(R),true,upd);chips($('#st'),['Normal','Oily','Dry','Sensitive'],false,upd)},
+auto(){const S={Sedan:1,SUV:1.25,MPV:1.35},PK=[['Premium wash',60],['Interior deep clean',180],['Paint correction',450],['Ceramic coating',1200],['Window tint',400],['Paint protection film',2500]];
+ T.innerHTML='<div><span class="lbl">Car size</span><div class="opts" id="as"></div><span class="lbl">Services</span><div class="opts" id="ap"></div><div class="ba" style="margin-top:6px"><img class="before" src="'+C.photos[1]+'" alt=""><img class="after" id="aft" src="'+C.photos[1]+'" alt=""><span class="tg" style="left:12px">Before</span><span class="tg" style="right:12px">After</span><div class="line" id="bal"></div><input type="range" min="0" max="100" value="50" id="bar2" aria-label="Before and after"></div></div><div class="out"><span class="lbl">Estimated total</span><div class="big" id="at">'+C.cur+' 0</div><div id="al" class="small">Pick services to see your total.</div><div class="small">Sample prices. Final price after we see your car.</div><button class="btn wa" id="ago">Book this package</button></div>';
+ const upd=()=>{const m=S[picked($('#as'))[0]],p=picked($('#ap'));const tot=PK.filter(x=>p.includes(x[0])).reduce((a,x)=>a+x[1]*m,0);countUp($('#at'),tot);$('#al').textContent=p.length?p.join(' + '):'Pick services to see your total.'};
+ chips($('#as'),Object.keys(S),false,upd);chips($('#ap'),PK.map(x=>x[0]),true,upd);
+ $('#bar2').oninput=e=>{$('#aft').style.clipPath='inset(0 0 0 '+e.target.value+'%)';$('#bal').style.left=e.target.value+'%'};
+ $('#ago').onclick=()=>{const p=picked($('#ap'));if(!p.length)return toast('Pick at least one service');send('Hi '+C.name+', Car: '+picked($('#as'))[0]+'. I want: '+p.join(', ')+'. Estimate on your site was '+$('#at').textContent+'. When can I bring it in?')}},
+catering(){const TR=[['Classic',45],['Premium',70],['Deluxe',100]];
+ T.innerHTML='<div><span class="lbl">Event</span><div class="opts" id="ce"></div><span class="lbl">Guests: <span id="cgv">50</span></span><input type="range" id="cg" min="10" max="500" step="10" value="50"><span class="lbl">Menu</span><div class="opts" id="ct"></div><span class="lbl">Dietary</span><div class="opts" id="cd"></div><span class="lbl">Date</span><input type="date" id="cdt"></div><div class="out"><span class="lbl">Estimated total</span><div class="big" id="cto">'+C.cur+' 0</div><div class="small" id="cpp"></div><div class="small">Sample prices per guest. We confirm the final menu with you.</div><button class="btn wa" id="cgo">Send my event details</button></div>';
+ const upd=()=>{const g=+$('#cg').value,pp=TR.find(x=>x[0]===picked($('#ct'))[0])[1];$('#cgv').textContent=g;countUp($('#cto'),g*pp);$('#cpp').textContent=money(pp)+' per guest x '+g+' guests'};
+ chips($('#ce'),['Corporate','Wedding','Birthday','Office lunch','Festive'],false);chips($('#ct'),TR.map(x=>x[0]),false,upd);chips($('#cd'),['Halal','Vegetarian','No beef','Nut free'],true);$('#cg').oninput=upd;$('#cdt').min=new Date().toISOString().slice(0,10);upd();
+ $('#cgo').onclick=()=>send('Hi '+C.name+', I am planning a '+picked($('#ce'))[0].toLowerCase()+' for '+$('#cg').value+' guests on '+($('#cdt').value||'a date to confirm')+'. Menu: '+picked($('#ct'))[0]+(picked($('#cd')).length?', dietary: '+picked($('#cd')).join(', '):'')+'. Estimate on your site: '+$('#cto').textContent+'.')},
+kids(){T.innerHTML='<div><span class="lbl">Child\'s date of birth</span><input type="date" id="kb"><span class="lbl">Start</span><div class="opts" id="ks"></div><span class="lbl">Days per week</span><div class="opts" id="kd"></div></div><div class="out" id="ko"><span class="lbl">Right class for your child</span><div class="small">Enter the birthday to see the class.</div></div>';
+ chips($('#ks'),['This month','Next term','Next year'],false);chips($('#kd'),['3 days','5 days'],false);
+ $('#kb').max=new Date().toISOString().slice(0,10);
+ $('#kb').oninput=e=>{const m=(Date.now()-new Date(e.target.value))/2.63e9;const c=m<18?['Baby class','Ages 6 to 18 months: sensory play, routine, gentle care']:m<36?['Toddlers','Ages 18 months to 3: talking, music, outdoor play']:m<48?['FS1 / Pre-KG','Ages 3 to 4: phonics, numbers, Arabic and English']:m<60?['FS2 / KG','Ages 4 to 5: reading, writing, school readiness']:['Ready for school','Ask us about our after-school options'];
+  $('#ko').innerHTML='<span class="lbl">Your child is about '+Math.floor(m/12)+' years '+Math.floor(m%12)+' months</span><div class="rec"><b>'+c[0]+'</b><span class="small">'+c[1]+'</span></div><button class="btn wa" id="kgo">Ask about '+c[0]+'</button>';
+  $('#kgo').onclick=()=>send('Hi '+C.name+', my child was born on '+e.target.value+'. I am interested in '+c[0]+', '+picked($('#kd'))[0]+', starting '+picked($('#ks'))[0].toLowerCase()+'. Can we book a school tour?')}},
+training(){const G=['Start a new career','Get certified','Upskill for my job','Train my team'];
+ const next=[];let d=new Date();while(next.length<3){d=new Date(d.getTime()+864e5);if(d.getDay()===1&&d.getDate()<=7)next.push(d.toDateString())}
+ T.innerHTML='<div><span class="lbl">My goal</span><div class="opts" id="tg"></div><span class="lbl">Course</span><select id="tc">'+C.services.map(s=>'<option>'+s+'</option>').join('')+'</select><span class="lbl">Intake</span><div class="opts" id="ti"></div><span class="lbl">Mode</span><div class="opts" id="tm"></div></div><div class="out"><span class="lbl">Your plan</span><div class="rec"><b id="tsum"></b><span class="small" id="tsub"></span></div><input type="text" id="tn" placeholder="Your name"><button class="btn wa" id="tgo">Reserve my seat</button><div class="small">Free counselling call before you pay anything.</div></div>';
+ const upd=()=>{$('#tsum').textContent=$('#tc').value;$('#tsub').textContent=picked($('#tg'))[0]+', starts '+picked($('#ti'))[0]+', '+picked($('#tm'))[0].toLowerCase()};
+ chips($('#tg'),G,false,upd);chips($('#ti'),next,false,upd);chips($('#tm'),['Weekday','Weekend','Online'],false,upd);$('#tc').onchange=upd;upd();
+ $('#tgo').onclick=()=>send('Hi '+C.name+', I want to join '+$('#tc').value+' ('+picked($('#tm'))[0].toLowerCase()+'), intake '+picked($('#ti'))[0]+'. Goal: '+picked($('#tg'))[0].toLowerCase()+'.'+($('#tn').value?' Name: '+$('#tn').value:''))},
+event(){T.innerHTML='<div><span class="lbl">Event type</span><div class="opts" id="et"></div><span class="lbl">Date</span><input type="date" id="ed"><span class="lbl">Guests: <span id="egv">200</span></span><input type="range" id="eg" min="20" max="2000" step="20" value="200"><span class="lbl">We need</span><div class="opts" id="es"></div></div><div class="out"><span class="lbl">Countdown to your event</span><div class="big" id="ec">--</div><div class="rec"><b id="eb">Your brief</b><span class="small" id="ebs"></span></div><button class="btn wa" id="ego">Send my brief</button></div>';
+ const upd=()=>{$('#egv').textContent=$('#eg').value;const v=$('#ed').value;if(v){const ms=new Date(v)-Date.now(),dd=Math.ceil(ms/864e5);$('#ec').textContent=dd>0?dd+' days':'Pick a future date'}$('#eb').textContent=picked($('#et'))[0]+' for '+$('#eg').value+' guests';$('#ebs').textContent=picked($('#es')).join(', ')||'Choose what you need'};
+ chips($('#et'),['Corporate dinner','Product launch','Wedding','Concert','Festival'],false,upd);chips($('#es'),['Stage','Sound','Lighting','LED screen','Emcee','Decor','Photo & video'],true,upd);$('#eg').oninput=upd;$('#ed').oninput=upd;$('#ed').min=new Date().toISOString().slice(0,10);upd();
+ $('#ego').onclick=()=>send('Hi '+C.name+', brief: '+$('#eb').textContent+' on '+($('#ed').value||'date TBC')+'. We need: '+(picked($('#es')).join(', ')||'to discuss')+'.')},
+yacht(){const AD=[['BBQ & drinks',800],['Water toys',500],['DJ',1500],['Decor',600]];
+ T.innerHTML='<div><span class="lbl">Hours: <span id="yhv">8</span></span><input type="range" id="yh" min="4" max="10" value="8"><span class="lbl">Guests: <span id="ygv">20</span></span><input type="range" id="yg" min="2" max="60" value="20"><span class="lbl">Pier</span><div class="opts" id="yp"></div><span class="lbl">Extras</span><div class="opts" id="ya"></div><input type="date" id="yd"></div><div class="out"><span class="lbl">Estimate</span><div class="big" id="yt">'+C.cur+' 0</div><div class="rec"><b id="yb"></b><span class="small" id="ybs"></span></div><div class="small">Sample prices, weekday rates may differ.</div><button class="btn wa" id="ygo">Check this date</button></div>';
+ const upd=()=>{const h=+$('#yh').value,g=+$('#yg').value,boat=g<=15?['Small junk',600]:g<=35?['Classic junk',900]:['Large junk',1400];$('#yhv').textContent=h;$('#ygv').textContent=g;
+  const tot=boat[1]*h+AD.filter(a=>picked($('#ya')).includes(a[0])).reduce((s,a)=>s+a[1],0);countUp($('#yt'),tot/C.mult);$('#yb').textContent=boat[0]+', '+h+' hours, '+g+' guests';$('#ybs').textContent='From '+picked($('#yp'))[0]+(picked($('#ya')).length?' with '+picked($('#ya')).join(', '):'')};
+ chips($('#yp'),['Sai Kung','Central Pier 9','Aberdeen'],false,upd);chips($('#ya'),AD.map(a=>a[0]),true,upd);$('#yh').oninput=upd;$('#yg').oninput=upd;$('#yd').min=new Date().toISOString().slice(0,10);upd();
+ $('#ygo').onclick=()=>send('Hi '+C.name+', is '+($('#yd').value||'a weekend date')+' available? '+$('#yb').textContent+', '+$('#ybs').textContent+'. Estimate on your site: '+$('#yt').textContent+'.')},
+furniture(){const ST={Modern:C.photos[0],Classic:C.photos[1],Minimal:C.photos[2],Scandi:C.photos[3]};
+ T.innerHTML='<div><span class="lbl">Room</span><div class="opts" id="fr"></div><span class="lbl">Style</span><div class="opts" id="fs"></div><div class="row2"><div><span class="lbl">Length (ft)</span><input type="number" id="fl" value="12" min="4"></div><div><span class="lbl">Width (ft)</span><input type="number" id="fw" value="10" min="4"></div></div><span class="lbl">Material</span><div class="opts" id="fm"></div></div><div class="out"><img id="fimg" src="'+ST.Modern+'" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;transition:opacity .3s"><div class="rec"><b id="fb"></b><span class="small" id="fbs"></span></div><button class="btn wa" id="fgo">Get my free design</button></div>';
+ const upd=()=>{const s=picked($('#fs'))[0];const im=$('#fimg');im.style.opacity=0;setTimeout(()=>{im.src=ST[s];im.style.opacity=1},200);$('#fb').textContent=s+' '+picked($('#fr'))[0].toLowerCase();$('#fbs').textContent=$('#fl').value+' x '+$('#fw').value+' ft ('+($('#fl').value*$('#fw').value)+' sq ft), '+picked($('#fm'))[0].toLowerCase()};
+ chips($('#fr'),['Living room','Dining','Bedroom','Office'],false,upd);chips($('#fs'),Object.keys(ST),false,upd);chips($('#fm'),['Solid wood','Fabric','Leather','Mixed'],false,upd);$('#fl').oninput=upd;$('#fw').oninput=upd;upd();
+ $('#fgo').onclick=()=>send('Hi '+C.name+', I want furniture for my '+$('#fb').textContent+': '+$('#fbs').textContent+'. Can you send me ideas and a quote?')},
+estate(){const L=[['2-bed flat','Rent',28000,2,0],['3-bed flat with view','Buy',9800000,3,1],['Studio near MTR','Rent',16000,1,2],['Family home with terrace','Buy',16500000,4,3],['1-bed serviced flat','Rent',21000,1,4]];
+ T.innerHTML='<div><span class="lbl">I want to</span><div class="opts" id="ek"></div><span class="lbl">Bedrooms</span><div class="opts" id="eb"></div><div id="el"></div><div class="small">Sample listings for this demo.</div></div><div class="out"><span class="lbl">Mortgage calculator</span><span class="small">Price (HK$)</span><input type="number" id="mp" value="8000000"><div class="row2"><div><span class="small">Down payment %</span><input type="number" id="md" value="30"></div><div><span class="small">Rate %</span><input type="number" id="mr" value="3.6" step=".1"></div></div><span class="small">Years: <span id="myv">25</span></span><input type="range" id="my" min="5" max="30" value="25"><div class="big" id="mo">HK$ 0</div><div class="small">per month, estimate</div></div>';
+ const list=()=>{const k=picked($('#ek'))[0],b=picked($('#eb'))[0];const r=L.filter(x=>x[1]===k&&(b==='Any'||x[3]===+b[0]));
+  $('#el').innerHTML=r.length?r.map(x=>'<div class="rec" style="display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center;margin-bottom:8px"><img src="'+C.photos[x[4]]+'" style="width:80px;height:60px;object-fit:cover;border-radius:10px" alt=""><div><b>'+x[0]+'</b><span class="small">HK$ '+x[2].toLocaleString()+(k==='Rent'?' / month':'')+' <a href="#" data-l="'+x[0]+'">Ask to view</a></span></div></div>').join(''):'<div class="small">No match, ask us and we will find one.</div>';
+  $$('#el a').forEach(a=>a.onclick=e=>{e.preventDefault();send('Hi '+C.name+', I would like to view the '+a.dataset.l+'.')})};
+ const calc=()=>{const P=$('#mp').value*(1-$('#md').value/100),r=$('#mr').value/1200,n=$('#my').value*12;$('#myv').textContent=$('#my').value;const m=r?P*r/(1-Math.pow(1+r,-n)):P/n;$('#mo').textContent='HK$ '+Math.round(m).toLocaleString()};
+ chips($('#ek'),['Rent','Buy'],false,list);chips($('#eb'),['Any','1','2','3','4'],false,list);['#mp','#md','#mr','#my'].forEach(s=>$(s).oninput=calc);list();calc()},
+enquiry(){T.innerHTML='<div><span class="lbl">I need</span><div class="opts" id="qs"></div><input type="text" id="qn" placeholder="Your name"><input type="text" id="qm" placeholder="Tell us more"></div><div class="out"><span class="lbl">Ready to send</span><button class="btn wa" id="qgo">Send on WhatsApp</button></div>';chips($('#qs'),C.services,true);
+ $('#qgo').onclick=()=>send('Hi '+C.name+', I need: '+(picked($('#qs')).join(', ')||'information')+'. '+$('#qm').value+($('#qn').value?' - '+$('#qn').value:''))}
+};
+(TOOLS[C.tool]||TOOLS.enquiry)();
+</script>
+</body></html>
