@@ -78,10 +78,10 @@ const planner = `<div class="plan">
 </div></div>`;
 
 const reel = `<section class="reel" aria-label="A dated HDB flat renovated in front of you as you scroll">
-<div class="sticky"><canvas id="seq" width="1152" height="648" aria-hidden="true"></canvas><div class="shade"></div>
+<div class="sticky"><canvas id="seq" width="1600" height="900" aria-hidden="true"></canvas><div class="shade"></div>
 <div class="tagline">3D concept render made for this sample</div>
 <div class="meter"><i></i></div><div class="lbl"><b id="pct">0%</b>renovated</div>
-<div class="beat wrap" data-b="0"><h1 class="disp h-xl">Old flat?</h1><p>Checkered floor tiles, cherry laminate, a yellowed wall. Keep scrolling and watch it change.</p></div>
+<div class="beat wrap" data-b="0"><h1 class="disp h-xl">Old flat?</h1><p>Worn floor tiles, a tired old sofa, a yellowed wall. Keep scrolling and watch it change.</p></div>
 <div class="beat wrap" data-b="1"><h2 class="disp h-xl">No middleman.</h2><p>Bold is a direct contractor. Our own carpenters build in our own workshop, with one project manager from start to handover.</p></div>
 <div class="beat wrap" data-b="2"><h2 class="disp h-xl">New home.</h2><p>Same flat, finished. Now walk through it yourself, or see what it could cost.</p>
 <div class="acts"><a class="btn btn-s" href="walk.html">Walk through it in 3D</a><a class="btn btn-l" href="#cost" style="color:#fff">See where the money goes</a></div></div>
