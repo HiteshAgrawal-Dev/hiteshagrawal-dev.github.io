@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-US">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design preview: Credit Card Bill Tracker & Payment Reminders | Kyte Payments</title>
+<meta name="description" content="Kyte is building one app for every credit card bill. See what is due before payday, add reminders to your calendar and join the U.S. waitlist.">
+<meta name="theme-color" content="#0a1933">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kyte">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://hiteshagrawal-dev.github.io/demos/kyte/">
+<meta property="og:title" content="Every credit card. One app.">
+<meta property="og:description" content="See what is due before payday, get reminders and join the Kyte waitlist.">
+<meta property="og:image" content="https://hiteshagrawal-dev.github.io/demos/kyte/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Credit cards flying like kites above a city, all tied to one phone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/demos/kyte/assets/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/demos/kyte/assets/kyte-mark.svg">
+<link rel="apple-touch-icon" href="/demos/kyte/assets/apple-touch-icon.png">
+<link rel="preload" href="/demos/kyte/assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/demos/kyte/assets/styles-XL3HJUY5.css">
+<script src="/demos/kyte/assets/config.js" defer></script>
+<script type="module" src="/demos/kyte/assets/main-AOUG55GJ.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kytepayments.com/#org","name":"Kyte Payments","url":"https://kytepayments.com/","logo":"https://kytepayments.com/assets/apple-touch-icon.png","email":"contact@kytepayments.com"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Kyte Payments?","acceptedAnswer":{"@type":"Answer","text":"Kyte is a credit card management app in development for U.S. cardholders. It will bring balances, minimum payments and upcoming due dates into one dashboard."}},{"@type":"Question","name":"Will Kyte change my credit card due dates?","acceptedAnswer":{"@type":"Answer","text":"No. Each issuer sets its own due date. Kyte will show those dates together and remind you before each bill is due."}},{"@type":"Question","name":"Can I pay credit card bills through Kyte today?","acceptedAnswer":{"@type":"Answer","text":"No. In-app payments and Kyte Points for on-time payments are planned. For now, keep paying through your card issuer."}},{"@type":"Question","name":"Which credit cards will work with Kyte?","acceptedAnswer":{"@type":"Answer","text":"The team is targeting major U.S. issuers. The cards shown on this page are illustrations. We’ll publish confirmed coverage before launch."}},{"@type":"Question","name":"When can I download Kyte?","acceptedAnswer":{"@type":"Answer","text":"Kyte is coming to iPhone and Android in the U.S. There’s no confirmed release date. Join the waitlist and we’ll email you when your spot opens."}},{"@type":"Question","name":"Do I need a 700 credit score to join?","acceptedAnswer":{"@type":"Answer","text":"No. Every score is welcome. We’ll invite people who report a score of 700 or higher first. If you don’t know your range, choose “Not sure.”"}},{"@type":"Question","name":"Will joining the waitlist affect my credit score?","acceptedAnswer":{"@type":"Answer","text":"No. We ask for a range to prioritize invitations. We don’t run a credit check or ask for your Social Security number."}},{"@type":"Question","name":"Does the bill planner save what I type?","acceptedAnswer":{"@type":"Answer","text":"No. The planner runs in your browser. Your bills are never stored or sent to us, and they clear when you close the page."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top"><img src="/demos/kyte/assets/kyte-mark.svg" width="36" height="32" alt="">Kyte</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#planner">Bill planner</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-small" href="#waitlist">Join the waitlist</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+<section class="story" id="top" aria-label="Kyte at a glance">
+  <div class="stage" id="stage">
+    <video class="skyline" id="skyline" muted loop playsinline preload="none" poster="/demos/kyte/assets/skyline.webp" data-src="/demos/kyte/assets/skyline.mp4" aria-hidden="true" tabindex="-1"></video>
+    <div class="night" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <picture class="still" aria-hidden="true">
+      <source media="(max-width: 800px)" srcset="/demos/kyte/assets/hero-tall.webp">
+      <img id="still" src="/demos/kyte/assets/hero-wide.webp" width="1440" height="900" alt="">
+    </picture>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <button class="pause" id="pause" type="button">Pause motion</button>
+  </div>
+
+  <div class="beats">
+    <div class="beat hero">
+      <div class="panel">
+        <h1>Every credit card. <em>One app.</em></h1>
+        <p>Track credit card bills, get due date reminders and pay supported cards in one place.</p>
+        <div class="actions">
+          <a class="btn" href="#waitlist">Join the waitlist</a>
+          <a class="btn btn-ghost" href="#planner">Plan this month</a>
+        </div>
+        <p class="note">Coming soon to iPhone and Android in the U.S.</p>
+      </div>
+    </div>
+    <div class="beat" id="how">
+      <div class="panel">
+        <h2>Four cards pull four ways.</h2>
+        <p>Each one has its own due date, its own app and its own login. Miss one and it costs you.</p>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="panel">
+        <h2>Kyte holds every string.</h2>
+        <p>Balances and minimum payments from each connected card, side by side on one screen.</p>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="panel">
+        <h2>Know before it’s due.</h2>
+        <p>See which bill comes next, how much you owe and when to pay. Your issuers keep their own deadlines. Kyte reminds you ahead of each one.</p>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="panel">
+        <h2>Pay, then watch it land.</h2>
+        <p>Pay supported cards from the app and follow each payment until it posts. Kyte Points for paying on time are planned too.</p>
+        <p class="note">App screens use sample data. Features may change before launch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="planner" id="planner" aria-labelledby="planner-title">
+  <div class="wrap">
+    <div class="lead">
+      <h2 id="planner-title">What’s due before you get paid?</h2>
+      <p>You don’t have to wait for the app. Put in your own bills, slide to your payday, and take the reminders with you.</p>
+    </div>
+
+    <div class="sky-strip" id="strip">
+      <div class="before" id="before"></div>
+      <div class="kites" id="kites" aria-hidden="true"></div>
+      <div class="rail">
+        <input type="range" id="payday" min="1" max="31" value="15" aria-label="Your payday, day of the month">
+        <div class="ticks" aria-hidden="true"><span>1</span><span>8</span><span>15</span><span>22</span><span>31</span></div>
+      </div>
+      <output class="flag" id="flag" for="payday">Payday, 15th</output>
+    </div>
+
+    <div class="plan">
+      <div class="bills">
+        <div class="bill bill-head" aria-hidden="true"><span>Card</span><span>Amount due</span><span>Due day</span><span></span></div>
+        <div id="bills"></div>
+        <button class="link" id="add" type="button">Add a card</button>
+      </div>
+      <div class="answer">
+        <p class="sum" id="sum" aria-live="polite"></p>
+        <p id="advice"></p>
+        <button class="btn btn-blue" id="ics" type="button">Add reminders to my calendar</button>
+        <p class="note">Downloads a calendar file with a reminder three days before each bill, every month. Works with Apple, Google and Outlook calendars. What you type here stays on this page.</p>
+      </div>
+    </div>
+    <noscript><p>Turn on JavaScript to use the planner.</p></noscript>
+  </div>
+</section>
+
+<section class="privacy" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <h2 id="privacy-title">Join with your contact details, not your card details.</h2>
+    <div class="ask">
+      <div>
+        <h3>What the waitlist asks for</h3>
+        <ul>
+          <li>Your name, email and phone number</li>
+          <li>How many cards you manage, and your main issuer</li>
+          <li>Your credit score range, as you report it</li>
+        </ul>
+      </div>
+      <div class="never">
+        <h3>What it never asks for</h3>
+        <ul>
+          <li>Card numbers</li>
+          <li>Bank logins or passwords</li>
+          <li>Your Social Security number, or a credit check</li>
+        </ul>
+      </div>
+    </div>
+    <p><a class="link" href="/demos/kyte/privacy/">Read the privacy policy</a></p>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">Questions about Kyte</h2>
+    <div class="list"><details><summary>What is Kyte Payments?</summary><p>Kyte is a credit card management app in development for U.S. cardholders. It will bring balances, minimum payments and upcoming due dates into one dashboard.</p></details><details><summary>Will Kyte change my credit card due dates?</summary><p>No. Each issuer sets its own due date. Kyte will show those dates together and remind you before each bill is due.</p></details><details><summary>Can I pay credit card bills through Kyte today?</summary><p>No. In-app payments and Kyte Points for on-time payments are planned. For now, keep paying through your card issuer.</p></details><details><summary>Which credit cards will work with Kyte?</summary><p>The team is targeting major U.S. issuers. The cards shown on this page are illustrations. We’ll publish confirmed coverage before launch.</p></details><details><summary>When can I download Kyte?</summary><p>Kyte is coming to iPhone and Android in the U.S. There’s no confirmed release date. Join the waitlist and we’ll email you when your spot opens.</p></details><details><summary>Do I need a 700 credit score to join?</summary><p>No. Every score is welcome. We’ll invite people who report a score of 700 or higher first. If you don’t know your range, choose “Not sure.”</p></details><details><summary>Will joining the waitlist affect my credit score?</summary><p>No. We ask for a range to prioritize invitations. We don’t run a credit check or ask for your Social Security number.</p></details><details><summary>Does the bill planner save what I type?</summary><p>No. The planner runs in your browser. Your bills are never stored or sent to us, and they clear when you close the page.</p></details></div>
+  </div>
+</section>
+
+<section class="align" id="align" aria-labelledby="align-title">
+  <div class="align-pin">
+    <canvas id="shards" aria-hidden="true"></canvas>
+    <img class="align-still" id="align-still" src="/demos/kyte/assets/kyte-mark.svg" width="948" height="850" alt="" loading="lazy">
+    <div class="wrap">
+      <h2 id="align-title">From the right spot, it all lines up.</h2>
+      <p>These pieces never move. Only your point of view does. <span class="hint">Move around to see how it works.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
+  <div class="wrap">
+    <div class="lead">
+      <h2 id="waitlist-title">700+ credit score? You’re first in line.</h2>
+      <p>Our first invites go to people with a credit score of 700 or higher. Every score is welcome to join.</p>
+      <p class="note">For U.S. cardholders. No credit check.</p>
+    </div>
+    <div class="sheet" id="sheet">
+      <p class="preview-note" id="preview-note" hidden>Design preview. This form doesn’t send or save anything. The live site is <a href="https://kytepayments.com/">kytepayments.com</a>.</p>
+      <form id="form" novalidate>
+        <div class="two">
+          <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120"><p class="err" id="f-name-err"></p></div>
+          <div class="field"><label for="f-phone">Phone with country code</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" placeholder="+1 617 555 0134"><p class="err" id="f-phone-err"></p></div>
+        </div>
+        <div class="field"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="160"><p class="err" id="f-email-err"></p></div>
+        <fieldset class="field"><legend>Cards you manage</legend>
+          <div class="chips">
+            <label><input type="radio" name="cards_count" value="1" required><span>1</span></label>
+            <label><input type="radio" name="cards_count" value="2"><span>2</span></label>
+            <label><input type="radio" name="cards_count" value="3"><span>3</span></label>
+            <label><input type="radio" name="cards_count" value="4"><span>4</span></label>
+            <label><input type="radio" name="cards_count" value="5+"><span>5+</span></label>
+          </div><p class="err" id="cards_count-err"></p></fieldset>
+        <div class="two">
+          <div class="field"><label for="f-score">Credit score range</label><select id="f-score" name="credit_score_range" required><option value="">Choose a range</option><option>740 or higher</option><option>700 to 739</option><option>600 to 699</option><option>Below 600</option><option>Not sure</option></select><p class="err" id="f-score-err"></p></div>
+          <div class="field"><label for="f-issuer">Primary issuer</label><select id="f-issuer" name="primary_issuer" required><option value="">Choose an issuer</option><option>Chase</option><option>American Express</option><option>Capital One</option><option>Citi</option><option>Bank of America</option><option>Discover</option><option>Wells Fargo</option><option>Other</option></select><p class="err" id="f-issuer-err"></p></div>
+        </div>
+        <label class="check"><input type="checkbox" id="f-consent" name="email_consent" required><span>I agree to receive my Kyte early-access invitation and occasional product updates by email. I can unsubscribe at any time.</span></label><p class="err" id="f-consent-err"></p>
+        <label class="check"><input type="checkbox" name="sms_consent"><span>I agree to receive occasional Kyte launch updates by SMS/WhatsApp. Message and data rates may apply. I can opt out at any time. (Optional)</span></label>
+        <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="btn btn-blue" id="submit" type="submit">Join the waitlist</button>
+        <p class="note">Never enter a card number, bank password or SSN here. Read our <a href="/demos/kyte/privacy/">privacy policy</a>.</p>
+        <noscript><p class="form-error">Turn on JavaScript to join, or email contact@kytepayments.com.</p></noscript>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden>
+        <img src="/demos/kyte/assets/kyte-mark.svg" width="96" height="86" alt="">
+        <h3 id="done-title"></h3>
+        <p id="done-text"></p>
+        <a class="link" href="#planner">Plan this month’s bills</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="/demos/kyte/assets/kyte-mark.svg" width="36" height="32" alt="">Kyte</a>
+    <nav aria-label="Footer"><a href="mailto:contact@kytepayments.com">contact@kytepayments.com</a><a href="/demos/kyte/privacy/">Privacy</a><a href="/demos/kyte/terms/">Terms</a></nav>
+    <p>© 2026 Kyte Payments, Boston, MA. The cards shown are illustrations with sample data, not real issuer products.</p>
+  </div>
+</footer>
+</body>
+</html>
