@@ -23,8 +23,8 @@ const head = (title, desc, page, extra = '') => `<!doctype html>
   address: { '@type': 'PostalAddress', streetAddress: 'Building 183, Street 100, Zone 56', addressLocality: 'Doha', addressCountry: 'QA' },
   sameAs: ['https://www.facebook.com/dohamoversandpackers/']
 })}</script>
-</head><body>
-<div class="ribbon">Free sample website made for <b>Doha Movers &amp; Packers</b> by Hitesh. Wording is a draft for you to check. Videos: Pexels (free licence). 3D room: Blender render.</div>
+</head><body class="${page === 'index.html' ? 'home' : ''}">
+<div class="ribbon"><span class="long">Free sample website made for <b>Doha Movers &amp; Packers</b> by Hitesh. Wording is a draft for you to check. Videos: Pexels (free licence). 3D: Blender renders.</span><span class="short">Free sample site for <b>Doha Movers &amp; Packers</b> by Hitesh</span></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="index.html"><img src="img/logo-truck.png" alt="" width="52" height="28"><span>Doha Movers &amp; Packers<small>Homes, villas &amp; offices across Qatar</small></span></a>
 <nav class="nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
@@ -54,17 +54,19 @@ const endCta = `<section class="cta-end"><div class="wrap">
 const home = head('Movers and Packers in Doha, Qatar | Doha Movers & Packers',
   'House, villa and office moving in Doha and across Qatar. Packing, furniture dismantling and set-up, written quotes on WhatsApp. Call +974 5054 1313.', 'index.html',
   '<link rel="preload" as="image" href="seq/f_0001.webp">') + `
+<div id="intro" hidden><canvas></canvas><button type="button" class="skip">Skip intro</button></div>
 <div class="reel"><div class="stage">
 <canvas id="seq" aria-label="3D render: a Doha living room is packed into boxes and emptied"></canvas>
 <div class="shade"></div>
 <div class="beat" data-b="1"><div class="wrap">
 <h1>Movers and packers in Doha, from the first box to the last screw.</h1>
 <p>Flats, villas and offices across Qatar. We pack, carry, move and set your home up again.</p>
-<div class="ctas"><a class="btn btn-sky" href="plan.html">Plan my move</a><a class="btn btn-line" style="color:#fff" data-wa="Hi Doha Movers, I'd like a quote for a move.">${waIcon} WhatsApp ${TEL_T}</a></div>
+<div class="ctas"><a class="btn btn-sky" href="plan.html">Plan my move in 1 minute</a><a class="telink" href="tel:${TEL}">or call ${TEL_T}</a></div>
 </div></div>
 <div class="beat" data-b="2"><div class="wrap"><h2>Packed room by room, labelled box by box.</h2><p>Every box says which room it goes to, so unpacking takes hours, not weeks.</p></div></div>
 <div class="beat" data-b="3"><div class="wrap"><h2>Moved, set up, nothing left behind.</h2><p>The old place empty, the new one ready to live in.</p><div class="ctas"><a class="btn btn-sky" href="plan.html">Plan my move</a></div></div></div>
 <div class="meter"><i></i></div>
+<div class="label" aria-hidden="true"><div class="lt"><img src="img/logo-truck.png" alt="" width="40" height="22"><span>Doha Movers &amp; Packers</span></div><div class="lr"><span>Room</span><b>Living</b></div><div class="lb"><span>Box</span><b><i id="bx">00</i><small>of 11</small></b></div><div class="ls" id="lst">Your home, as it is</div></div>
 <div class="steps"><div class="wrap"><ol><li class="on"><b>01</b>Your home</li><li><b>02</b>Packed</li><li><b>03</b>Moved</li></ol></div></div>
 </div></div>
 
@@ -160,6 +162,7 @@ ${chip('x', 'ac', 'AC units off and on', 0, 'checkbox')}${chip('x', 'tv', 'TV an
 <fieldset class="row2"><div><label class="t" for="nm">Your name</label><input id="nm" type="text" autocomplete="name" placeholder="Optional"></div><div><label class="t" for="ph">Your mobile</label><input id="ph" type="tel" autocomplete="tel" placeholder="Optional"></div></fieldset>
 </form>
 <aside class="sheet" aria-live="polite">
+<figure class="pic"><img id="o-pic" src="seq/f_0038.webp" alt="3D render of your boxes stacked in the room" width="1280" height="720"><figcaption id="o-cap"></figcaption></figure>
 <div class="tag"><h3>Move sheet</h3><span id="ref"></span></div>
 <dl>
 <dt>Home</dt><dd id="o-home"></dd><dt>Route</dt><dd id="o-route"></dd>

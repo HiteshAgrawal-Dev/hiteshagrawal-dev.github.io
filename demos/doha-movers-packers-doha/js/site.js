@@ -32,6 +32,39 @@ if (cv) {
   window.__seq = p => { cur = Math.max(1, Math.min(N, Math.round(1 + p * (N - 1)))); draw(cur); };
 }
 
+// ---------- shipping label: counts boxes as they land in the render ----------
+let lastBox = -1;
+function label(f) {
+  const bx = $('#bx'); if (!bx) return;
+  const n = f < 24 ? 0 : Math.min(11, Math.floor((f - 24) / 4) + 1);   // box k lands on frame 24 + 4k
+  if (n !== lastBox) { bx.textContent = String(n).padStart(2, '0'); const L = $('.label'); L.classList.remove('bump'); void L.offsetWidth; if (n) L.classList.add('bump'); lastBox = n; }
+  $('#lst').textContent = f < 20 ? 'Your home, as it is' : f < 66 ? 'Packing, room by room' : f < 88 ? 'Furniture going to the truck' : 'All 11 boxes sealed and ready';
+}
+// floating WhatsApp appears once the hero is done (home page)
+const fab = $('.fab'), reel = $('.reel');
+if (fab && reel) addEventListener('scroll', () => fab.classList.toggle('show', scrollY > reel.offsetTop + reel.offsetHeight - innerHeight * 1.2), { passive: true });
+
+// ---------- intro: Blender box opening, once per visit ----------
+const intro = $('#intro');
+if (intro && !RM && !sessionStorage.getItem('dmIntro')) {
+  intro.hidden = false; document.documentElement.classList.add('lock');
+  const c = $('canvas', intro), ctx = c.getContext('2d'), NI = 40, ims = [];
+  const fit = () => { const d = Math.min(devicePixelRatio, 2); c.width = innerWidth * d; c.height = innerHeight * d; };
+  fit();
+  const paint = im => { if (!im || !im.naturalWidth) return; const r = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r; ctx.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h); };
+  let loaded = 0, started = false, done = false;
+  const finish = () => { if (done) return; done = true; sessionStorage.setItem('dmIntro', '1'); intro.classList.add('out'); document.documentElement.classList.remove('lock'); setTimeout(() => intro.remove(), 700); };
+  const play = () => {
+    if (started) return; started = true; const t0 = performance.now(), dur = 2300;
+    const tick = t => { const p = Math.min(1, (t - t0) / dur), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      paint(ims[Math.min(NI - 1, Math.round(e * (NI - 1)))]); if (p < 1) requestAnimationFrame(tick); else setTimeout(finish, 150); };
+    requestAnimationFrame(tick);
+  };
+  for (let i = 1; i <= NI; i++) { const im = new Image(); im.src = 'seq/i_' + String(i).padStart(4, '0') + '.webp'; im.onload = im.onerror = () => { if (i === 1) paint(im); if (++loaded === NI) setTimeout(play, 350); }; ims.push(im); }
+  setTimeout(() => loaded > 10 ? play() : finish(), 4000);   // slow network: don't hold people back
+  $('.skip', intro).addEventListener('click', finish);
+} else if (intro) intro.remove();
+
 // ---------- move planner ----------
 const pf = $('#pf');
 if (pf) {
@@ -67,6 +100,9 @@ if (pf) {
     $('#o-boxes').textContent = 'about ' + H[3] + (self ? ', dropped off for you' : ', packed by us');
     $('#o-hours').textContent = hours + '–' + (hours + 2) + ' hours, start ' + start;
     $('#o-price').textContent = qar(lo) + '–' + qar(hi).replace('QAR ', '');
+    const PIC = { s: 30, f2: 38, f3: 46, v3: 54, v4: 62, v5: 74, o: 58 }, pic = $('#o-pic'), src = 'seq/f_' + String(PIC[k]).padStart(4, '0') + '.webp';
+    if (pic && !pic.src.endsWith(src)) { pic.classList.add('fade'); const n = new Image(); n.onload = () => { pic.src = src; pic.classList.remove('fade'); }; n.src = src; }
+    $('#o-cap') && ($('#o-cap').textContent = 'About ' + H[3] + ' boxes for a ' + H[0].toLowerCase());
     const steps = [[-7, 'Survey', 'Short visit or video call, then your written quote on WhatsApp'],
       [-2, self ? 'Boxes arrive' : 'Crew confirmed', self ? `About ${H[3]} boxes, tape and bubble wrap dropped off` : 'Crew lead\'s name and number sent to you'],
       [0, 'Moving day', `Crew of ${crew} arrives ${start}. Pack, wrap, load, move${xs.includes('ac') ? ', AC units off and on' : ''}`],
@@ -95,19 +131,20 @@ if (pf) {
 function split(el) { const w = el.textContent.trim().split(/\s+/); el.innerHTML = w.map(x => `<span style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em"><span class="word" style="display:inline-block">${x}</span></span>`).join(' '); return $$('.word', el); }
 if (RM || !window.gsap || !window.ScrollTrigger) {
   document.documentElement.classList.add('no-anim'); window.__seq && window.__seq(1);
-  $$('.beat').forEach(b => b.style.opacity = b.dataset.b === '1' ? 1 : 0);
+  $('.beat').forEach(b => { b.style.opacity = b.dataset.b === '1' ? 1 : 0; b.classList.toggle('on', b.dataset.b === '1'); });
 } else {
   gsap.registerPlugin(ScrollTrigger);
   const lenis = window.Lenis ? new Lenis({ lerp: .09 }) : null;
   if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
   if (cv) {
     const beats = $$('.beat'), lis = $$('.reel .steps li');
-    beats[0].style.opacity = 1;
+    beats[0].style.opacity = 1; beats[0].classList.add('on');
     gsap.from('.beat[data-b="1"] h1, .beat[data-b="1"] p, .beat[data-b="1"] .ctas', { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, delay: .2 });
     ScrollTrigger.create({ trigger: '.reel', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
       const p = s.progress; window.__seq(p);
       $('.meter i').style.height = p * 100 + '%';
-      beats.forEach((b, i) => { const c = [0, .5, .95][i], d = Math.abs(p - c), o = i === 0 ? Math.max(0, 1 - p / .2) : Math.max(0, 1 - d / .17); b.style.opacity = i === 2 && p > .95 ? 1 : o; b.style.transform = (innerWidth < 700 ? '' : 'translateY(-50%) ') + `translateY(${(1 - o) * 30}px)`; b.style.pointerEvents = o > .5 ? 'auto' : 'none'; });
+      beats.forEach((b, i) => { const c = [0, .5, .95][i], d = Math.abs(p - c), o = i === 0 ? Math.max(0, 1 - p / .2) : Math.max(0, 1 - d / .17); b.style.opacity = i === 2 && p > .95 ? 1 : o; b.style.transform = (innerWidth < 700 ? '' : 'translateY(-50%) ') + `translateY(${(1 - o) * 30}px)`; b.classList.toggle('on', o > .5); });
+      label(cur);
       const st = p < .33 ? 0 : p < .72 ? 1 : 2; lis.forEach((l, i) => l.classList.toggle('on', i === st));
     } });
   }
