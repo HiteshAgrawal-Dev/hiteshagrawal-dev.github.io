@@ -46,6 +46,7 @@ const foot = (scripts = '') => `</main>
 <div><b>Talk to us</b><a href="tel:${TEL}">${TEL_T}</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${IG}" target="_blank" rel="noopener">Instagram @gymnastics_acad_om</a><a href="${FB}" target="_blank" rel="noopener">Facebook</a></div>
 <div><b>Pages</b>${NAV.slice(1).map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
 </div><p class="wrap small">Sample site by Hitesh Agrawal, ${new Date().getFullYear()}. Photos and videos: Gymnastics Academy Oman.</p></footer>
+<nav class="dock" aria-label="Quick actions"><a href="tel:${TEL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.5.6 3.6a1 1 0 0 1-.2 1Z"/></svg>Call</a><a class="d-wa" data-wa="Hi Gymnastics Academy, I'd like to ask about classes for my child.">${waIcon}WhatsApp</a><a href="camp.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 8h14v10H5V10Z"/></svg>Winter Camp</a></nav>
 <a class="fab" data-wa="Hi Gymnastics Academy, I'd like to ask about classes for my child." aria-label="WhatsApp Gymnastics Academy">${waIcon}</a>
 <script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script>
 <script>window.WA='${WA}'</script>
@@ -73,7 +74,7 @@ ${REELS.map(([v, c]) => `<figure class="clip"><video muted loop playsinline prel
 <p class="wrap swipe-hint" aria-hidden="true">Swipe &#8596;</p>
 </section>`;
 
-const finder = `<section class="finder" id="finder"><div class="wrap">
+const finder = `<section class="finder" id="finder"><canvas class="qwave" aria-hidden="true"></canvas><div class="wrap">
 <div class="f-head"><h2 class="split">Which class fits your child?</h2><p class="lede">Answer three things. You get the group to ask for, and a ready WhatsApp message.</p></div>
 <form class="f-grid" onsubmit="return false">
 <fieldset><legend>How old?</legend>
@@ -94,7 +95,7 @@ const finder = `<section class="finder" id="finder"><div class="wrap">
 <div class="result" aria-live="polite">
 <video id="fVid" muted loop playsinline autoplay poster="vid/floor.jpg" src="vid/floor.mp4"></video>
 <div class="r-body"><p class="r-k">Ask for</p><h3 id="fName">Artistic gymnastics, Level 1</h3><p id="fWhy">For beginners: rolls, cartwheels, bars and beam, step by step.</p>
-<a class="btn btn-lime" id="fGo">${waIcon} Ask about this class</a>
+<div class="r-btns"><a class="btn btn-lime" id="fGo">${waIcon} Ask about this class</a><button type="button" class="btn btn-line" id="fShare">Share with family</button></div><p class="small" id="fShared" aria-live="polite"></p>
 <p class="small">A suggestion only. Coaches confirm the right group at the first class.</p></div>
 </div>
 </div></section>`;
@@ -243,7 +244,8 @@ const camp = head('Winter Camp 2026 for Kids in Muscat | Gymnastics Academy Oman
 <li><b>Time</b> 4:30 to 6:30 PM</li>
 <li><b>Where</b> Muscat</li>
 <li><b>Extra</b> Optional swimming, additional fee</li>
-</ul></div>
+</ul>
+<div class="cal"><button type="button" class="btn btn-line" data-cal="1">Add Batch 1 to calendar</button><button type="button" class="btn btn-line" data-cal="2">Add Batch 2 to calendar</button></div></div>
 <figure class="poster"><img src="img/winter-camp.jpg" alt="Gymnastics Academy Winter Camp poster" width="640" height="640"></figure>
 </div></section>
 

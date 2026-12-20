@@ -82,9 +82,65 @@
       fGo.target = '_blank'; fGo.rel = 'noopener';
       if (!fVid.src.endsWith('vid/' + vid + '.mp4')) { fVid.poster = 'vid/' + vid + '.jpg'; fVid.src = 'vid/' + vid + '.mp4'; fVid.play().catch(() => {}); }
     };
+    // share the suggestion with family (phone share sheet, or copy)
+    $('#fShare').addEventListener('click', async () => {
+      const text = 'Gymnastics Academy Muscat suggests "' + fName.textContent + '" for our child. ' + fWhy.textContent;
+      const url = location.href.split('#')[0].replace(/[^/]*$/, '') + 'programs.html#finder';
+      try {
+        if (navigator.share) { await navigator.share({ title: 'Gymnastics Academy', text, url }); return; }
+        await navigator.clipboard.writeText(text + ' ' + url); $('#fShared').textContent = 'Copied. Paste it in your family chat.';
+      } catch (e) {}
+    });
+    const qc = () => window.qCollapse && window.qCollapse();
+    age.addEventListener('input', qc);
+    $$('.f-grid input[type=radio]').forEach(r => r.addEventListener('change', qc));
     age.addEventListener('input', run);
     $$('.f-grid input[type=radio]').forEach(r => r.addEventListener('change', run));
     run();
+  }
+
+  // ---------- add a camp batch to the phone calendar (.ics) ----------
+  $$('[data-cal]').forEach(btn => btn.addEventListener('click', () => {
+    const n = btn.dataset.cal, d = n === '1' ? '20261220' : '20261227';
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Gymnastics Academy Oman//Camp//EN', 'BEGIN:VEVENT',
+      'UID:camp-batch' + n + '-2026@gymnastics-academy-oman', 'DTSTAMP:20261220T000000Z',
+      'DTSTART:' + d + 'T123000Z', 'DTEND:' + d + 'T143000Z', 'RRULE:FREQ=DAILY;COUNT=4',
+      'SUMMARY:Gymnastics Winter Camp (Batch ' + n + ')', 'LOCATION:Gymnastics Academy\\, Muscat',
+      'DESCRIPTION:4:30 to 6:30 PM Muscat time. Questions: WhatsApp +968 9931 1552', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'winter-camp-batch-' + n + '.ics'; document.body.appendChild(a); a.click(); a.remove();
+  }));
+
+  // ---------- quantum wave: two wave sources interfere behind the class finder.
+  // Each choice "collapses" both waves onto the answer card, like a quantum measurement. ----------
+  const qcv = $('.qwave');
+  if (qcv && !RM) {
+    const q = qcv.getContext('2d'), host = qcv.parentElement, dpr = Math.min(devicePixelRatio || 1, 2);
+    let W, H, vis = false, col = 0;
+    const t0 = performance.now();
+    const sz = () => { W = host.clientWidth; H = host.clientHeight; qcv.width = W * dpr; qcv.height = H * dpr; q.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    sz(); addEventListener('resize', sz);
+    window.qCollapse = () => { col = 1; };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(draw); }).observe(host);
+    function draw(now) {
+      if (!vis) return;
+      if (host.clientHeight !== H) sz();
+      const t = (now - t0) / 1000; col *= .965;
+      const res = $('.result', host), rr = res.getBoundingClientRect(), hr = host.getBoundingClientRect();
+      const tx = rr.left - hr.left + Math.min(rr.width * .3, 160), ty = rr.top - hr.top + rr.height * .5;
+      const ax = W * .15 + Math.sin(t * .3) * 40, ay = H * .28, bx = W * .85 + Math.cos(t * .27) * 40, by = H * .6;
+      const s1 = [ax + (tx - ax) * col, ay + (ty - ay) * col], s2 = [bx + (tx - bx) * col, by + (ty - by) * col];
+      const gap = 28 - col * 14, ph = (t * 16) % gap, R = Math.hypot(W, H);
+      q.clearRect(0, 0, W, H); q.lineWidth = 1.2;
+      [[s1, '155,207,58'], [s2, '138,43,226']].forEach(([s, c]) => {
+        for (let r = ph; r < R; r += gap) {
+          q.strokeStyle = 'rgba(' + c + ',' + (.15 * (1 - r / R) + col * .12).toFixed(3) + ')';
+          q.beginPath(); q.arc(s[0], s[1], r, 0, Math.PI * 2); q.stroke();
+        }
+      });
+      requestAnimationFrame(draw);
+    }
   }
 
   // ---------- camp booking ----------
