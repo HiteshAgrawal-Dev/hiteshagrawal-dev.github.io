@@ -96,7 +96,8 @@ if (pf) {
     $('#ref').textContent = ref;
     $('#o-home').textContent = H[0] + (k !== 'o' && !villa ? `, floor ${floor}${lift ? ', lift' : ', no lift'}` : '');
     $('#o-route').textContent = from === to ? from + ' (same area)' : from + ' to ' + to;
-    $('#o-crew').textContent = crew + ' movers'; $('#o-trucks').textContent = H[2] + (H[2] > 1 ? ' trucks' : ' truck');
+    const LR = window.DMLoad ? DMLoad.solve(k, xs) : null, nT = LR ? LR.best.trucks.length : H[2];
+    $('#o-crew').textContent = crew + ' movers'; $('#o-trucks').textContent = nT + (nT > 1 ? ' trucks' : ' truck') + (LR ? ' (truck plan below)' : '');
     $('#o-boxes').textContent = 'about ' + H[3] + (self ? ', dropped off for you' : ', packed by us');
     $('#o-hours').textContent = hours + '–' + (hours + 2) + ' hours, start ' + start;
     $('#o-price').textContent = qar(lo) + '–' + qar(hi).replace('QAR ', '');
@@ -115,26 +116,65 @@ if (pf) {
     const msg = `Hi Doha Movers, here is my move plan (${ref}):\n` +
       `Home: ${$('#o-home').textContent}\nRoute: ${$('#o-route').textContent}\nDay: ${fmt(day)}\n` +
       `Packing: ${self ? 'I pack, you move' : 'you pack everything'}\n` + (xs.length ? `Extras: ${xs.map(x => EXTRA[x][0]).join(', ')}\n` : '') +
-      `Planner estimate: ${$('#o-price').textContent}\n` + (name ? `Name: ${name}\n` : '') + 'Could you confirm the price and book a survey?';
+      `Truck plan: ${$('#o-trucks').textContent.replace(' (truck plan below)', '')}\n` + `Planner estimate: ${$('#o-price').textContent}\n` + (name ? `Name: ${name}\n` : '') + 'Could you confirm the price and book a survey?';
     setWa($('#sendwa'), msg);
     last = { ref, name, ph, home: H[0], route: $('#o-route').textContent, day: iso(day), est: $('#o-price').textContent, status: 'New', at: Date.now() };
   }
   const fl = () => { const v = $('input[name=home]:checked', pf).value[0] === 'v'; $('#floor').closest('fieldset').style.display = v ? 'none' : ''; };
   pf.addEventListener('input', () => { fl(); f(); }); pf.addEventListener('change', () => { fl(); f(); }); fl(); f();
+  // truck plan under the sheet: re-solve only when the home or the extras change
+  const ldEl = $('.load-plan .ld');
+  if (ldEl && window.DMLoad) {
+    const args = () => ({ home: $('input[name=home]:checked', pf).value, extras: $$('input[name=x]:checked', pf).map(i => i.value) });
+    const L = DMLoad.mount(ldEl, args); let sig = '', tmr;
+    const go = anim => { const a = args(), g = a.home + a.extras.join(); if (g === sig) return; sig = g; L.run(anim); };
+    pf.addEventListener('change', () => { clearTimeout(tmr); tmr = setTimeout(() => go(true), 250); });
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); sig = ''; go(true); } }, { threshold: .3 }).observe(ldEl);
+    go(false);
+  }
   // save to the bookings desk (demo: this device only)
   $('#sendwa').addEventListener('click', () => {
     try { const L = JSON.parse(localStorage.getItem('dm_moves') || '[]'); L.unshift(last); localStorage.setItem('dm_moves', JSON.stringify(L.slice(0, 50))); } catch (e) {}
   });
 }
 
+// ---------- home: truck plan demo ----------
+const ldHome = $('.load .ld');
+if (ldHome && window.DMLoad) {
+  const pick = () => ({ home: $('input[name=ldh]:checked', ldHome).value, extras: [] });
+  const L = DMLoad.mount(ldHome, pick);
+  $$('input[name=ldh]', ldHome).forEach(i => i.addEventListener('change', () => L.run(true)));
+  let seen = false; L.run(false);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !seen) { seen = true; o.disconnect(); L.run(true); } }, { threshold: .35 }).observe($('canvas', ldHome));
+}
+
+// ---------- moving-day row on phones: arrows, dots, mouse drag ----------
+const trk = $('.track'), tnav = $('.trk-nav');
+if (trk && tnav) {
+  const panels = $$('.panel', trk), dots = $('.dots', tnav);
+  dots.innerHTML = panels.map(() => '<i></i>').join('');
+  const stepW = () => panels[0].getBoundingClientRect().width + 22;
+  const idx = () => Math.round(trk.scrollLeft / stepW());
+  const sync = () => { const i = idx(); $$('i', dots).forEach((d, k) => d.classList.toggle('on', k === i)); $('.prev', tnav).disabled = i <= 0; $('.next', tnav).disabled = trk.scrollLeft + trk.clientWidth >= trk.scrollWidth - 4; };
+  trk.addEventListener('scroll', () => { sync(); tnav.classList.add('used'); }, { passive: true });
+  $('.prev', tnav).addEventListener('click', () => trk.scrollBy({ left: -stepW(), behavior: 'smooth' }));
+  $('.next', tnav).addEventListener('click', () => trk.scrollBy({ left: stepW(), behavior: 'smooth' }));
+  let down = null, moved = false;
+  trk.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || innerWidth > 900) return; down = { x: e.clientX, l: trk.scrollLeft }; moved = false; trk.style.scrollSnapType = 'none'; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 5) moved = true; trk.scrollLeft = down.l - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = null; trk.style.scrollSnapType = ''; trk.scrollTo({ left: Math.round(trk.scrollLeft / stepW()) * stepW(), behavior: 'smooth' }); });
+  trk.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  sync();
+}
+
 // ---------- motion ----------
 function split(el) { const w = el.textContent.trim().split(/\s+/); el.innerHTML = w.map(x => `<span style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em"><span class="word" style="display:inline-block">${x}</span></span>`).join(' '); return $$('.word', el); }
 if (RM || !window.gsap || !window.ScrollTrigger) {
   document.documentElement.classList.add('no-anim'); window.__seq && window.__seq(1);
-  $('.beat').forEach(b => { b.style.opacity = b.dataset.b === '1' ? 1 : 0; b.classList.toggle('on', b.dataset.b === '1'); });
+  $$('.beat').forEach(b => { b.style.opacity = b.dataset.b === '1' ? 1 : 0; b.classList.toggle('on', b.dataset.b === '1'); });
 } else {
   gsap.registerPlugin(ScrollTrigger);
-  const lenis = window.Lenis ? new Lenis({ lerp: .09 }) : null;
+  const lenis = window.Lenis ? new Lenis({ lerp: .09, prevent: n => !!(n.closest && n.closest('.track')) && innerWidth <= 900 }) : null;
   if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
   if (cv) {
     const beats = $$('.beat'), lis = $$('.reel .steps li');

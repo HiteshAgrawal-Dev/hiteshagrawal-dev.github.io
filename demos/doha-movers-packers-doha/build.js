@@ -1,5 +1,6 @@
 // Builds the Doha Movers & Packers sample pages from shared parts.  Run: node build.js
 const fs = require('fs');
+const V = Date.now().toString(36); // cache-buster so phones get the new css/js
 const WA = '97450541313', TEL = '+97450541313', TEL_T = '+974 5054 1313';
 const REVIEW = 'https://g.page/r/CaWzf14ztu4PEBM/review';
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=ATL+LOGISTICS+Doha&query_place_id=ChIJv35FDvzRRT4RpbN_XjO27g8';
@@ -16,17 +17,17 @@ const head = (title, desc, page, extra = '') => `<!doctype html>
 <link rel="icon" href="img/logo-truck.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">${extra}
+<link rel="stylesheet" href="css/site.css?v=${V}">${extra}
 <script type="application/ld+json">${JSON.stringify({
-  '@context': 'https://schema.org', '@type': 'MovingCompany', name: 'Doha Movers & Packers',
+  '@context': 'https://schema.org', '@type': 'MovingCompany', name: 'Doha Movers & Packers', alternateName: 'ATL Movers & Packers',
   telephone: TEL, areaServed: 'Qatar', url: 'https://hiteshagrawal-dev.github.io/demos/doha-movers-packers-doha/',
   address: { '@type': 'PostalAddress', streetAddress: 'Building 183, Street 100, Zone 56', addressLocality: 'Doha', addressCountry: 'QA' },
   sameAs: ['https://www.facebook.com/dohamoversandpackers/']
 })}</script>
 </head><body class="${page === 'index.html' ? 'home' : ''}">
-<div class="ribbon"><span class="long">Free sample website made for <b>Doha Movers &amp; Packers</b> by Hitesh. Wording is a draft for you to check. Videos: Pexels (free licence). 3D: Blender renders.</span><span class="short">Free sample site for <b>Doha Movers &amp; Packers</b> by Hitesh</span></div>
+<div class="ribbon"><span class="long">Free sample website made for <b>Doha Movers &amp; Packers</b> by Hitesh. Wording is a draft for you to check. ATL details are from your Facebook posts and Google profile. Videos: Pexels (free licence). 3D: Blender renders.</span><span class="short">Free sample site for <b>Doha Movers &amp; Packers</b> by Hitesh</span></div>
 <header class="hdr"><div class="wrap">
-<a class="brand" href="index.html"><img src="img/logo-truck.png" alt="" width="52" height="28"><span>Doha Movers &amp; Packers<small>Homes, villas &amp; offices across Qatar</small></span></a>
+<a class="brand" href="index.html"><img src="img/logo-truck.png" alt="" width="52" height="28"><span>Doha Movers &amp; Packers<small>ATL Movers &amp; Packers · Doha, Qatar</small></span></a>
 <nav class="nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 <a class="btn btn-ink" href="tel:${TEL}">Call ${TEL_T}</a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -42,7 +43,7 @@ const foot = (scripts = '') => `</main>
 <a class="fab" data-wa="Hi Doha Movers, I'd like a quote for a move." aria-label="WhatsApp Doha Movers">${waIcon}</a>
 <script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script>
 <script>window.WA='${WA}';window.REVIEW='${REVIEW}'</script>
-<script src="js/site.js"></script>${scripts}
+${scripts.includes('loader') ? scripts : ''}<script src="js/site.js?v=${V}"></script>${scripts.includes('loader') ? '' : scripts}
 </body></html>`;
 
 const endCta = `<section class="cta-end"><div class="wrap">
@@ -84,14 +85,25 @@ const home = head('Movers and Packers in Doha, Qatar | Doha Movers & Packers',
 <section class="day"><div class="wrap head">
 <p class="kicker">Moving day, step by step</p><h2 class="split">Five steps. One crew. No surprises.</h2>
 </div>
-<div class="track">
+<div class="track" data-lenis-prevent-touch tabindex="0" aria-label="Moving day steps, swipe sideways">
 <div class="panel"><img src="seq/f_0001.webp" alt="3D render of a furnished Doha living room before the move" loading="lazy"><div class="cap"><span class="n">01</span><h3>We see the home</h3><p>A short visit or a video call, so the quote is based on what you actually own.</p></div></div>
 <div class="panel"><img src="seq/f_0040.webp" alt="3D render of boxes being stacked in the living room" loading="lazy"><div class="cap"><span class="n">02</span><h3>Written quote on WhatsApp</h3><p>Itemised, in QAR. You say yes when you are ready, not on the doorstep.</p></div></div>
 <div class="panel"><video src="vid/v7463914.mp4" poster="vid/v7463914.jpg" muted loop playsinline preload="none" aria-label="Mover sealing a box with tape"></video><div class="cap"><span class="n">03</span><h3>Pack and label</h3><p>Room by room. Each box sealed and marked for its new room.</p></div></div>
 <div class="panel"><video src="vid/v7464106.mp4" poster="vid/v7464106.jpg" muted loop playsinline preload="none" aria-label="Two movers carrying a sofa"></video><div class="cap"><span class="n">04</span><h3>Carry and move</h3><p>Wrapped furniture, loaded in order, moved across Doha the same day.</p></div></div>
 <div class="panel"><video src="vid/v7463959.mp4" poster="vid/v7463959.jpg" muted loop playsinline preload="none" aria-label="Mover stacking labelled boxes in a new home"></video><div class="cap"><span class="n">05</span><h3>Set up again</h3><p>Beds and wardrobes rebuilt, boxes in the right rooms, rubbish taken away.</p></div></div>
 </div>
+<div class="trk-nav wrap"><button type="button" class="prev" aria-label="Previous step">&#8249;</button><span class="dots" aria-hidden="true"></span><span class="hint">Swipe</span><button type="button" class="next" aria-label="Next step">&#8250;</button></div>
 </section>
+
+<section class="load"><div class="wrap">
+<div class="split-row"><div><p class="kicker">Truck plan</p><h2 class="split">Every piece placed before the truck arrives.</h2></div>
+<p class="lead">Pick a home. The planner tries 2,600 ways to load it and keeps the tightest, using annealing, the same idea quantum annealers use for packing problems. Faint shapes are the layouts it is still weighing; they fade as it settles.</p></div>
+<div class="ld"><div class="chips ld-pick" role="radiogroup" aria-label="Home size"><label><input type="radio" name="ldh" value="s"><span>Studio</span></label><label><input type="radio" name="ldh" value="f2" checked><span>2-bed flat</span></label><label><input type="radio" name="ldh" value="v3"><span>3-bed villa</span></label><label><input type="radio" name="ldh" value="v5"><span>5+ bed villa</span></label></div>
+<canvas aria-label="Top view of the truck floor with every item placed"></canvas>
+<p class="ld-out" aria-live="polite"></p>
+<div class="ld-foot"><button type="button" class="btn btn-line ld-again">Shuffle and solve again</button><span>Sample furniture sizes and a 5.0 × 2.2 m truck floor. The crew confirms after the survey.</span></div></div>
+<p style="margin-top:26px"><a class="btn btn-ink" href="plan.html">Plan my move with my own details</a></p>
+</div></section>
 
 <section><div class="wrap">
 <div class="split-row"><div><p class="kicker">Services</p><h2 class="split">Whatever you are moving, from a studio to a seven-bedroom villa.</h2></div>
@@ -105,7 +117,7 @@ const home = head('Movers and Packers in Doha, Qatar | Doha Movers & Packers',
 
 <section class="abroad"><div class="wrap split-row">
 <div><p class="kicker">Leaving Qatar?</p><h2 class="split">Your boxes can go door to door, not just across town.</h2></div>
-<div><p class="lead">Through ATL Logistics, the same team handles door-to-door cargo to the Gulf, India and China, plus storage in Doha while you are between homes.</p>
+<div><p class="lead">We are ATL Movers &amp; Packers, so the same ATL group that ships cargo door to door to the Gulf, India and China can take your boxes there too, and store them in Doha while you are between homes.</p>
 <div class="routes"><span class="home">Doha</span><span>Dubai</span><span>Riyadh</span><span>Jeddah</span><span>Kuwait</span><span>Bahrain</span><span>India</span><span>China</span></div>
 <p style="margin-top:26px"><a class="btn btn-ink" href="abroad.html">How moving abroad works</a></p></div>
 </div></section>
@@ -113,12 +125,12 @@ const home = head('Movers and Packers in Doha, Qatar | Doha Movers & Packers',
 <section><div class="wrap">
 <p class="kicker">On Google</p><h2 class="split">Rated by the people we work for.</h2>
 <div class="proof">
-<div class="stat"><b>4.6</b><span>Google rating, ATL Logistics, Doha</span></div>
+<div class="stat"><b>4.6</b><span>Google rating, ATL (Zone 56, Doha)</span></div>
 <div class="stat"><b data-count="87">87</b><span>Google reviews</span></div>
 <div><a class="btn btn-line" href="${MAPS}" target="_blank" rel="noopener">Read the reviews</a></div>
 </div>
 </div></section>
-` + endCta + foot();
+` + endCta + foot(`<script src="js/loader.js?v=${V}"></script>`);
 
 // ---------------- SERVICES ----------------
 const svcItem = (id, img, title, text, list, isVid) => `<div class="split-row" id="${id}" style="align-items:center;margin-top:90px">
@@ -135,7 +147,7 @@ ${svcItem('villa', 'seq/f_0060.webp', 'Villa moves', 'Many rooms, a big garden, 
 ${svcItem('pack', 'v7463914', 'Packing and labelling', 'Want to pack yourself? We drop off boxes and tape. Want us to pack? We do it room by room.', ['Boxes, tape, bubble wrap and blankets', 'Fragile items packed on their own', 'Every box labelled with its new room'], true)}
 ${svcItem('furniture', 'v7464106', 'Furniture dismantling and assembly', 'Most of the stress of a move is the furniture. We take it apart, move it and put it back together.', ['Beds, wardrobes, tables, shelves', 'TV and curtain fixing on request', 'Old furniture taken away on request'], true)}
 ${svcItem('office', 'v7463959', 'Office relocation', 'Desks, files, IT and meeting rooms moved after hours or at the weekend, so Monday starts as normal.', ['Labelled by team and desk', 'Weekend and night moves', 'Storage for what you don\'t need yet'], true)}
-${svcItem('storage', 'seq/f_0096.webp', 'Storage in Doha', 'Between homes, renovating or leaving for the summer? Keep your things safe in storage with ATL Logistics.', ['Short and long stays', 'Packed and listed before it goes in', 'Delivered back when you are ready'])}
+${svcItem('storage', 'seq/f_0096.webp', 'Storage in Doha', 'Between homes, renovating or leaving for the summer? Keep your things safe in ATL storage in Doha.', ['Short and long stays', 'Packed and listed before it goes in', 'Delivered back when you are ready'])}
 </div></section>` + endCta + foot();
 
 // ---------------- PLANNER ----------------
@@ -175,12 +187,18 @@ ${chip('x', 'ac', 'AC units off and on', 0, 'checkbox')}${chip('x', 'tv', 'TV an
 <p style="margin-top:20px"><a class="btn btn-ink" id="sendwa" style="width:100%">${waIcon} Send this to Doha Movers</a></p>
 </aside>
 </div>
-</div></section>` + foot();
+<div class="load-plan"><p class="kicker" style="margin-top:60px">Your truck plan</p><h2 class="split" style="font-size:clamp(30px,4vw,52px)">Where every piece goes on the truck.</h2>
+<p class="lead" style="margin-top:14px">Worked out from your choices above by trying 2,600 loading orders (annealing, the method quantum annealers use for packing). It updates when you change your home or extras.</p>
+<div class="ld">
+<canvas aria-label="Top view of the truck floor with every item placed"></canvas>
+<p class="ld-out" aria-live="polite"></p>
+<div class="ld-foot"><button type="button" class="btn btn-line ld-again">Shuffle and solve again</button><span>Sample furniture sizes and a 5.0 × 2.2 m truck floor. The crew confirms after the survey.</span></div></div></div>
+</div></section>` + foot(`<script src="js/loader.js?v=${V}"></script>`);
 
 // ---------------- ABROAD ----------------
 const abroad = head('Moving abroad from Qatar: door-to-door cargo and storage | Doha Movers & Packers',
-  'Leaving Qatar? Door-to-door cargo from Doha to UAE, Saudi Arabia, Kuwait, Bahrain, India and China, with packing and storage, through ATL Logistics.', 'abroad.html') + `
-<div class="page-hero wrap"><p class="kicker">Leaving Qatar</p><h1 class="split">Your home, packed in Doha, opened at your new door.</h1><p class="lead" style="margin-top:20px">Most movers stop at the border. Through ATL Logistics we pack in Doha, handle the paperwork and deliver door to door.</p></div>
+  'Leaving Qatar? Door-to-door cargo from Doha to UAE, Saudi Arabia, Kuwait, Bahrain, India and China, with packing and storage, through the ATL group.', 'abroad.html') + `
+<div class="page-hero wrap"><p class="kicker">Leaving Qatar</p><h1 class="split">Your home, packed in Doha, opened at your new door.</h1><p class="lead" style="margin-top:20px">Most movers stop at the border. As part of ATL, we pack in Doha, handle the paperwork and deliver door to door.</p></div>
 <section style="padding-top:0"><div class="wrap">
 <div class="worries" style="margin-top:0">
 <div><q>Pack</q><p>Your home packed and listed in Doha, with fragile items packed on their own.</p></div>
@@ -188,7 +206,7 @@ const abroad = head('Moving abroad from Qatar: door-to-door cargo and storage | 
 <div><q>Ship</q><p>By road, sea or air, to the Gulf, India or China.</p></div>
 <div><q>Deliver or store</q><p>Delivered to your new door, or kept in storage until you are ready.</p></div>
 </div>
-<h2 class="split" style="margin-top:110px;font-size:clamp(32px,4vw,54px)">ATL Logistics offices</h2>
+<h2 class="split" style="margin-top:110px;font-size:clamp(32px,4vw,54px)">ATL offices</h2>
 <div class="contact">
 <div><h3>Doha, Qatar</h3><p>Building 183, Street 100, Zone 56</p></div>
 <div><h3>Dubai, UAE</h3><p>Al Khabesi area</p></div>
@@ -229,7 +247,7 @@ const admin = head('Bookings desk | Doha Movers & Packers', 'Bookings desk', '',
 <section style="padding-top:20px"><div class="wrap">
 <div class="kpis"><div><b id="k-new">0</b>New</div><div><b id="k-sur">0</b>Survey booked</div><div><b id="k-con">0</b>Confirmed</div><div><b id="k-rev">0</b>Review asked</div></div>
 <div class="desk"><table><thead><tr><th>Ref</th><th>Customer</th><th>Move</th><th>Day</th><th>Estimate</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
-</div></section>` + foot('<script src="js/admin.js"></script>');
+</div></section>` + foot(`<script src="js/admin.js?v=${V}"></script>`);
 
 for (const [f, html] of Object.entries({ 'index.html': home, 'services.html': services, 'plan.html': plan, 'abroad.html': abroad, 'contact.html': contact, 'admin.html': admin })) {
   fs.writeFileSync(__dirname + '/' + f, html);

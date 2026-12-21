@@ -227,3 +227,30 @@ html.lock,html.lock body{overflow:hidden}
 .sheet .pic img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;transition:opacity .35s}
 .sheet .pic img.fade{opacity:.25}
 .sheet .pic figcaption{position:absolute;left:14px;bottom:12px;background:rgba(11,26,61,.85);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+
+/* ---- v3: swipeable moving-day row, truck plan ---- */
+.track{overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.trk-nav{display:none}
+@media (max-width:900px){
+  .track{scroll-snap-type:x proximity;scroll-padding-inline:24px;scrollbar-width:none;cursor:grab}
+  .track::-webkit-scrollbar{display:none}
+  .trk-nav{display:flex;align-items:center;gap:14px;margin-top:6px}
+  .trk-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+  .trk-nav button:disabled{opacity:.3}
+  .trk-nav .dots{display:flex;gap:7px;flex:1}
+  .trk-nav .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:.25s}
+  .trk-nav .dots i.on{width:22px;border-radius:5px;background:var(--sky)}
+  .trk-nav .hint{font-size:13px;color:#b7c6dd;animation:nudge 1.6s ease-in-out infinite}
+  .trk-nav.used .hint{display:none}
+}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.load{background:linear-gradient(180deg,#fbf7f0,#f3ece0)}
+.ld{margin-top:46px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;border-top:10px solid var(--kraft)}
+.ld .chips{margin-bottom:20px}
+.ld canvas{width:100%;display:block}
+.ld-out{margin-top:14px;font-size:15.5px;max-width:none;min-height:3.2em;font-variant-numeric:tabular-nums}
+.ld-out b{font-family:var(--disp);font-stretch:85%;font-size:19px;margin-right:4px}
+.ld-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:14px}
+.ld-foot span{font-size:13px;color:var(--mute);flex:1;min-width:220px}
+.load-plan{margin-top:10px}
+.ld canvas{max-width:780px;margin:0 auto}
