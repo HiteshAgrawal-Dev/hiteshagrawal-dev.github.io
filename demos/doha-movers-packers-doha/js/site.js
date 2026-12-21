@@ -27,9 +27,9 @@ if (cv) {
   const step = matchMedia('(max-width: 700px)').matches ? 2 : 1;
   for (let i = 1; i <= N; i += step) { const im = new Image(); im.decoding = 'async'; im.src = fname(i); frames[i] = im; if (i === 1) im.onload = () => size(); }
   if (step === 2) { const im = new Image(); im.src = fname(N); frames[N] = im; }
-  function size() { const d = Math.min(devicePixelRatio, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; draw(cur); }
-  addEventListener('resize', size);
-  window.__seq = p => { cur = Math.max(1, Math.min(N, Math.round(1 + p * (N - 1)))); draw(cur); };
+  function size() { const d = Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; draw(cur); }
+  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; size(); });
+  let shown = 0; window.__seq = p => { cur = Math.max(1, Math.min(N, Math.round(1 + p * (N - 1)))); if (cur !== shown) { shown = cur; draw(cur); } };
 }
 
 // ---------- shipping label: counts boxes as they land in the render ----------
@@ -96,8 +96,9 @@ if (pf) {
     $('#ref').textContent = ref;
     $('#o-home').textContent = H[0] + (k !== 'o' && !villa ? `, floor ${floor}${lift ? ', lift' : ', no lift'}` : '');
     $('#o-route').textContent = from === to ? from + ' (same area)' : from + ' to ' + to;
-    const LR = window.DMLoad ? DMLoad.solve(k, xs) : null, nT = LR ? LR.best.trucks.length : H[2];
-    $('#o-crew').textContent = crew + ' movers'; $('#o-trucks').textContent = nT + (nT > 1 ? ' trucks' : ' truck') + (LR ? ' (truck plan below)' : '');
+    const LR = window.DMLoad ? DMLoad.peek(k, xs) : null, nT = LR ? LR.best.trucks.length : H[2];
+    if (window.DMLoad && !LR) DMLoad.solveAsync(k, xs).then(() => f());
+    $('#o-crew').textContent = crew + ' movers'; $('#o-trucks').textContent = LR ? nT + (nT > 1 ? ' trucks' : ' truck') + ' (truck plan below)' : 'working it out…';
     $('#o-boxes').textContent = 'about ' + H[3] + (self ? ', dropped off for you' : ', packed by us');
     $('#o-hours').textContent = hours + '–' + (hours + 2) + ' hours, start ' + start;
     $('#o-price').textContent = qar(lo) + '–' + qar(hi).replace('QAR ', '');
@@ -116,7 +117,7 @@ if (pf) {
     const msg = `Hi Doha Movers, here is my move plan (${ref}):\n` +
       `Home: ${$('#o-home').textContent}\nRoute: ${$('#o-route').textContent}\nDay: ${fmt(day)}\n` +
       `Packing: ${self ? 'I pack, you move' : 'you pack everything'}\n` + (xs.length ? `Extras: ${xs.map(x => EXTRA[x][0]).join(', ')}\n` : '') +
-      `Truck plan: ${$('#o-trucks').textContent.replace(' (truck plan below)', '')}\n` + `Planner estimate: ${$('#o-price').textContent}\n` + (name ? `Name: ${name}\n` : '') + 'Could you confirm the price and book a survey?';
+      (LR ? `Truck plan: ${nT} truck${nT > 1 ? 's' : ''}\n` : '') + `Planner estimate: ${$('#o-price').textContent}\n` + (name ? `Name: ${name}\n` : '') + 'Could you confirm the price and book a survey?';
     setWa($('#sendwa'), msg);
     last = { ref, name, ph, home: H[0], route: $('#o-route').textContent, day: iso(day), est: $('#o-price').textContent, status: 'New', at: Date.now() };
   }
@@ -174,7 +175,8 @@ if (RM || !window.gsap || !window.ScrollTrigger) {
   $$('.beat').forEach(b => { b.style.opacity = b.dataset.b === '1' ? 1 : 0; b.classList.toggle('on', b.dataset.b === '1'); });
 } else {
   gsap.registerPlugin(ScrollTrigger);
-  const lenis = window.Lenis ? new Lenis({ lerp: .09, prevent: n => !!(n.closest && n.closest('.track')) && innerWidth <= 900 }) : null;
+  const touch = matchMedia('(pointer: coarse)').matches || innerWidth <= 900;
+  const lenis = window.Lenis && !touch ? new Lenis({ lerp: .09, prevent: n => !!(n.closest && n.closest('.track')) && innerWidth <= 900 }) : null;
   if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
   if (cv) {
     const beats = $$('.beat'), lis = $$('.reel .steps li');

@@ -2,6 +2,7 @@
 // (the classical cousin of quantum annealing, used for real packing problems).
 // Sizes are typical sample sizes, not a survey.  window.DMLoad.solve(home, extras) -> result
 (function () {
+  const SRC = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : '';
   const L = 500, W = 220; // sample truck floor in cm (length x width)
   // [length, width, label, kind]  kind: F furniture, A appliance, B boxes
   const C = {
@@ -93,6 +94,7 @@
   }
 
   // ---------- drawing ----------
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   const COL = { F: ['#1d3a78', '#27498f', '#183369'], A: ['#7d8ba3', '#6c7a93'], B: ['#c49461', '#b98a57'] };
   function draw(cv, res, snapIdx, ghosts) {
     const d = Math.min(devicePixelRatio || 1, 2), cw = cv.clientWidth;
@@ -104,7 +106,7 @@
     const sc = tw / L, cur = res.snaps[snapIdx];
         for (let t = 0; t < nT; t++) {
       const oy = t * (th + gap) + 4;
-      c.fillStyle = '#13285a'; c.beginPath(); c.roundRect(0, oy + th * .18, cab - 4, th * .64, 6); c.fill();      // cab
+      c.fillStyle = '#13285a'; rr(c, 0, oy + th * .18, cab - 4, th * .64, 6); c.fill();      // cab
       c.fillStyle = '#35a9d6'; c.fillRect(6, oy + th * .26, cab * .35, th * .2);                                      // window
       c.strokeStyle = 'rgba(19,40,90,.35)'; c.lineWidth = 1.5; c.setLineDash([5, 4]); c.strokeRect(cab + .5, oy + .5, tw - 1, th - 1); c.setLineDash([]);
       const need = t < cur.s.trucks.length; c.fillStyle = 'rgba(19,40,90,.55)'; c.font = '600 11px Instrument Sans, system-ui'; c.fillText('Truck ' + (t + 1) + (need ? '' : ', not needed'), cab + 6, oy + th + 15);
@@ -133,8 +135,11 @@
       out.innerHTML = `<b>Fits in ${n} truck${n > 1 ? 's' : ''}</b>, ${Math.round(res.fill * 100)}% of the floor used, ${res.its.length} items.` +
         (f > n ? ` Loading in the order things come out of the house needed ${f}.` : ' Same number of trucks as the first try, packed tighter.');
     }
-    function run(animate) {
-      cancelAnimationFrame(raf); const a = getArgs(); res = solve(a.home, a.extras, seed); onDone && onDone(res);
+    let tok = 0;
+    async function run(animate) {
+      cancelAnimationFrame(raf); const a = getArgs(), my = ++tok;
+      if (!peek(a.home, a.extras, seed)) out.innerHTML = '<b>Working out the truck plan</b>';
+      const r = await solveAsync(a.home, a.extras, seed); if (my !== tok) return; res = r; onDone && onDone(res);
       if (!animate || RM) { draw(cv, res, res.snaps.length - 1, false); text(res.snaps.length - 1, true); return; }
       const t0 = performance.now(), dur = 2600;
       const tick = t => { const p = Math.min(1, (t - t0) / dur), i = Math.round((1 - Math.pow(1 - p, 2)) * (res.snaps.length - 1));
@@ -142,8 +147,19 @@
       raf = requestAnimationFrame(tick);
     }
     el.querySelector('.ld-again')?.addEventListener('click', () => { seed = (seed * 31 + 11) % 100000; run(true); });
-    addEventListener('resize', () => res && draw(cv, res, res.snaps.length - 1, false));
+    let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; res && draw(cv, res, res.snaps.length - 1, false); });
     return { run };
   }
-  window.DMLoad = { solve, mount };
+  // worker side: same file, no page objects
+  if (typeof window === 'undefined') { self.onmessage = e => { const d = e.data; self.postMessage({ id: d.id, key: d.key, res: solve(d.h, d.x, d.s) }); }; return; }
+  let wk = null, wid = 0; const wait = {};
+  try { wk = new Worker(SRC); wk.onmessage = e => { CACHE[e.data.key] = e.data.res; const p = wait[e.data.id]; delete wait[e.data.id]; p && p(e.data.res); }; wk.onerror = () => { wk = null; }; } catch (e) { wk = null; }
+  const keyOf = (h, x, s) => h + '|' + x.filter(v => v === 'ac' || v === 'heavy').sort().join() + '|' + s;
+  function solveAsync(h, x = [], s = 7) {
+    const key = keyOf(h, x, s); if (CACHE[key]) return Promise.resolve(CACHE[key]);
+    if (!wk) return new Promise(r => setTimeout(() => r(solve(h, x, s)), 0));
+    return new Promise(r => { const id = ++wid; wait[id] = r; wk.postMessage({ id, key, h, x, s }); });
+  }
+  const peek = (h, x = [], s = 7) => CACHE[keyOf(h, x, s)] || null;
+  window.DMLoad = { solve, solveAsync, peek, mount };
 })();
