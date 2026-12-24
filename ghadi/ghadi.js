@@ -47,6 +47,7 @@ function face(cv, t) {
   const hand = (a, l, w, col) => { g.strokeStyle = col; g.lineCap = 'round'; g.lineWidth = w; g.beginPath(); g.moveTo(-Math.sin(a) * 22, Math.cos(a) * 22); g.lineTo(Math.sin(a) * l, -Math.cos(a) * l); g.stroke(); };
   hand((t.h % 12 + t.m / 60) * Math.PI / 6, 86, 15, ink); hand((t.m + t.s / 60) * Math.PI / 30, 138, 9, ink); hand(t.s * Math.PI / 30, 152, 4, '#e2452f'); g.fillStyle = '#e2452f'; g.beginPath(); g.arc(0, 0, 11, 0, 7); g.fill();
 }
+const SHORT = { uae: 'AE', uk: 'GB', usa: 'US', dubai: null, ksa: 'SA', england: 'GB', 'संयुक्त अरब अमीरात': 'AE', 'केन्या': 'KE', 'ओमान': 'OM', 'कतर': 'QA', 'थाईलैंड': 'TH', 'मलेशिया': 'MY', 'श्रीलंका': 'LK', 'दक्षिण अफ्रीका': 'ZA', 'मालदीव': 'MV', 'सऊदी अरब': 'SA', 'कुवैत': 'KW', 'बहरीन': 'BH', 'तंजानिया': 'TZ', 'मॉरीशस': 'MU', 'सिंगापुर': 'SG' };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* */ } } };
 const find = (n, c) => T.find(t => t.n === n && t.c === c), key = p => p.n + '|' + p.c;
 let my = store.get('my', ['Nairobi|KE', 'Bangkok|TH', 'Salalah|OM', 'Abu Dhabi|AE', 'Nassau|BS']).filter(k => find(...k.split('|')));
@@ -66,7 +67,6 @@ function tick() { const now = Date.now() + (window.__shift || 0), t = at(P.z, no
 function pick(p) { P = p; store.set('last', key(p)); minute = -1; $('q').value = ''; $('x').hidden = true; shut(); $('q').blur(); tick(); scrollTo({ top: 0 }); }
 // khoj: shehar, desh, Hindi naam, aur chhoti spelling galti
 function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; let r = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(r[j] + 1, n[j - 1] + 1, r[j - 1] + (a[i - 1] !== b[j - 1])); r = n; } return r[b.length]; }
-const SHORT = { uae: 'AE', uk: 'GB', usa: 'US', dubai: null, ksa: 'SA', england: 'GB', 'संयुक्त अरब अमीरात': 'AE', 'केन्या': 'KE', 'ओमान': 'OM', 'कतर': 'QA', 'थाईलैंड': 'TH', 'मलेशिया': 'MY', 'श्रीलंका': 'LK', 'दक्षिण अफ्रीका': 'ZA', 'मालदीव': 'MV', 'सऊदी अरब': 'SA', 'कुवैत': 'KW', 'बहरीन': 'BH', 'तंजानिया': 'TZ', 'मॉरीशस': 'MU', 'सिंगापुर': 'SG' };
 function search(raw) {
   const [a, b] = raw.split(','), q = low(a).replace(/^st /, 'saint '), qc = b ? low(b) : ''; if (!q) return []; const out = [], cs = Object.entries(G.c), many = q.length > 1 ? cs.filter(c => low(c[1]).startsWith(q)).map(c => c[0]) : [], cc = SHORT[q] || SHORT[a.trim()] || (cs.find(c => low(c[1]) === q) || cs.find(c => q.length > 2 && low(c[1]).startsWith(q)) || [])[0], parts = q.split(' ');
   const last = parts.length > 1 && (SHORT[parts.at(-1)] || (cs.find(c => low(c[1]) === parts.at(-1)) || cs.find(c => low(c[1]) === parts.slice(-2).join(' ')) || [])[0]);
