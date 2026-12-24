@@ -48,7 +48,9 @@ function face(cv, t) {
   hand((t.h % 12 + t.m / 60) * Math.PI / 6, 86, 15, ink); hand((t.m + t.s / 60) * Math.PI / 30, 138, 9, ink); hand(t.s * Math.PI / 30, 152, 4, '#e2452f'); g.fillStyle = '#e2452f'; g.beginPath(); g.arc(0, 0, 11, 0, 7); g.fill();
 }
 const SHORT = { uae: 'AE', uk: 'GB', usa: 'US', dubai: null, ksa: 'SA', england: 'GB', 'संयुक्त अरब अमीरात': 'AE', 'केन्या': 'KE', 'ओमान': 'OM', 'कतर': 'QA', 'थाईलैंड': 'TH', 'मलेशिया': 'MY', 'श्रीलंका': 'LK', 'दक्षिण अफ्रीका': 'ZA', 'मालदीव': 'MV', 'सऊदी अरब': 'SA', 'कुवैत': 'KW', 'बहरीन': 'BH', 'तंजानिया': 'TZ', 'मॉरीशस': 'MU', 'सिंगापुर': 'SG' };
-const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* */ } } };
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* */ } phone(); } };
+// Android app ke andar: widget ko shehar batao
+const row = p => [p.n, p.c, p.z]; function phone() { try { if (window.Phone) window.Phone.save(JSON.stringify(my.map(k => row(find(...k.split("|"))))), JSON.stringify(row(P))); } catch { /* */ } }
 const find = (n, c) => T.find(t => t.n === n && t.c === c), key = p => p.n + '|' + p.c;
 let my = store.get('my', ['Nairobi|KE', 'Bangkok|TH', 'Salalah|OM', 'Abu Dhabi|AE', 'Nassau|BS']).filter(k => find(...k.split('|')));
 let P = (() => { const u = new URLSearchParams(location.search).get('q'); return (u && search(u)[0]) || find(...store.get('last', 'Nairobi|KE').split('|')) || T[0]; })(), minute = -1;
@@ -82,5 +84,6 @@ $('q').onkeydown = e => { if (/Arrow(Up|Down)/.test(e.key) && R.length) { e.prev
 $('f').onsubmit = e => { e.preventDefault(); if (!$('l').hidden && R[sel]) pick(R[sel]); };
 $('save').onclick = () => { my = [key(P), ...my.filter(k => k !== key(P))].slice(0, 20); store.set('my', my); minute = -1; tick(); };
 let ip; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ip = e; $('inst').hidden = false; }); $('inst').onclick = async () => { if (ip) { ip.prompt(); await ip.userChoice; ip = null; $('inst').hidden = true; } }; addEventListener('appinstalled', () => { $('inst').hidden = true; });
-tick(); setInterval(() => { if (!document.hidden) tick(); }, 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { minute = -1; tick(); } });
+if (window.Phone) $('kaise').hidden = true; else if (/Android/.test(navigator.userAgent)) $('apk').hidden = false;
+tick(); phone(); setInterval(() => { if (!document.hidden) tick(); }, 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { minute = -1; tick(); } });
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('sw.js').catch(() => { });
