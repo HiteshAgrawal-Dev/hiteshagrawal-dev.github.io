@@ -1,4 +1,4 @@
-// Tangier ka asli 3D naksha: satellite photo + asli oonchai + asli sadken. Home aur planner dono isi se chalte hain.
+// Planner ka naksha: asli oonchai + asli sadken, rang code se (koi satellite photo nahi).
 import * as THREE from './vendor/three.module.min.js';
 const G = window.GEO, W = 10, D = 10 * 554 / 512, UP = 2.1 / 10500, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
 const small = matchMedia('(max-width:760px)').matches || (navigator.deviceMemory || 8) <= 4;
@@ -13,11 +13,11 @@ function sky(h) {
   return { low: c(1), high: c(2), sun: c(3), pow: mix(a[4], b[4], t), dir };
 }
 const VERT = `varying vec2 vU;varying vec3 vN,vP;void main(){vU=uv;vN=normal;vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
-const FRAG = `precision highp float;uniform sampler2D uT,uH,uA,uB;uniform vec4 uAb,uBb;uniform vec3 uSun,uDir,uLow,uHigh,uCam,uC;uniform float uPow,uTime,uFar;varying vec2 vU;varying vec3 vN,vP;
+const FRAG = `precision highp float;uniform sampler2D uH;uniform vec3 uSun,uDir,uLow,uHigh,uCam,uC;uniform float uPow,uTime,uFar;varying vec2 vU;varying vec3 vN,vP;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
-vec3 inset(vec3 c,sampler2D t,vec4 b){vec2 p=(vec2(vU.x,1.-vU.y)-b.xy)/(b.zw-b.xy);vec2 e=smoothstep(vec2(0.),vec2(.06),p)*smoothstep(vec2(0.),vec2(.06),1.-p);return mix(c,texture2D(t,vec2(p.x,1.-p.y)).rgb,e.x*e.y);}
-void main(){vec3 c=inset(inset(texture2D(uT,vU).rgb,uA,uAb),uB,uBb);c*=.94+.12*ns(vP.xz*150.);float land=smoothstep(.35,.65,texture2D(uH,vU).b);vec3 n=normalize(vN),v=normalize(uCam-vP);
+vec3 ramp(float m){vec3 c=mix(vec3(.80,.74,.50),vec3(.40,.58,.27),smoothstep(5.,70.,m));c=mix(c,vec3(.27,.46,.24),smoothstep(120.,420.,m));c=mix(c,vec3(.55,.50,.31),smoothstep(480.,900.,m));c=mix(c,vec3(.62,.44,.31),smoothstep(900.,1350.,m));return mix(c,vec3(.86,.82,.76),smoothstep(1450.,1900.,m));}
+void main(){float land=smoothstep(.35,.65,texture2D(uH,vU).b),mt=vP.y/0.0002000;vec3 c=ramp(mt)*(.93+.14*ns(vP.xz*7.));float ln=abs(fract(mt/150.-.5)-.5)/max(fwidth(mt/150.),1e-4);c*=1.-.16*(1.-smoothstep(.4,1.3,ln))*smoothstep(60.,150.,mt);float near=texture2D(uH,vU,5.).b;c=mix(mix(vec3(.02,.17,.30),vec3(.10,.48,.55),smoothstep(.02,.55,near)),c,land);vec3 n=normalize(vN),v=normalize(uCam-vP);
 float cl=smoothstep(.52,.8,ns(vP.xz*.9+uTime*.02)*.65+ns(vP.xz*2.3-uTime*.015)*.35);
 vec3 L=c*(uLow*.34+.2+uSun*max(dot(n,uDir),0.)*1.05)*uPow;
 vec2 q=vP.xz*64.;float a=ns(q+uTime*.5),b=ns(q*1.9-uTime*.35);vec3 wn=normalize(vec3((a-.5)*.5+(b-.5)*.35,1.,(b-.5)*.5));
@@ -49,7 +49,7 @@ function van() {
 
 export async function createMap(cv, opt = {}) {
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
-  const sf = small ? '-s.webp' : '.webp', [hi, gi, ta, tb] = await Promise.all([img('img/height.png'), img('img/m-ground' + sf), img('img/m-tangier' + sf), img('img/m-chef' + sf)]);
+  const hi = await img('img/height.png');
   const c2 = document.createElement('canvas'); c2.width = 512; c2.height = 554; const x2 = c2.getContext('2d', { willReadFrequently: true }); x2.drawImage(hi, 0, 0); const px = x2.getImageData(0, 0, 512, 554).data;
   const at = (i, j) => { i = clamp(i, 0, 511); j = clamp(j, 0, 553); const k = (j * 512 + i) * 4; return (px[k] * 256 + px[k + 1]) / 65535 * 2200 * UP; };
   const hgt = (u, v) => { const a = clamp(u, 0, 1) * 511, b = clamp(v, 0, 1) * 553, i = Math.floor(a), j = Math.floor(b), s = a - i, t = b - j; return mix(mix(at(i, j), at(i + 1, j), s), mix(at(i, j + 1), at(i + 1, j + 1), s), t); };
@@ -57,7 +57,7 @@ export async function createMap(cv, opt = {}) {
   const st = small ? 2 : 1, nx = Math.floor(511 / st), ny = Math.floor(553 / st), geo = new THREE.PlaneGeometry(1, 1, nx, ny), P = geo.attributes.position, U = geo.attributes.uv;
   for (let j = 0, k = 0; j <= ny; j++) for (let i = 0; i <= nx; i++, k++) { const u = i / nx, v = j / ny; P.setXYZ(k, (u - .5) * W, hgt(u, v), (v - .5) * D); U.setXY(k, u, 1 - v); } geo.computeVertexNormals();
   const tex = (i, srgb) => { const t = new THREE.Texture(i); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; };
-  const un = { uT: { value: tex(gi, 1) }, uH: { value: tex(hi) }, uA: { value: tex(ta, 1) }, uB: { value: tex(tb, 1) }, uAb: { value: new THREE.Vector4(.20259, .2512, .40948, .37404) }, uBb: { value: new THREE.Vector4(.74138, .80492, .94828, .9464) }, uHigh: { value: new THREE.Color() }, uSun: { value: new THREE.Color() }, uDir: { value: new THREE.Vector3() }, uLow: { value: new THREE.Color() }, uCam: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector3() }, uPow: { value: 1 }, uTime: { value: 0 }, uFar: { value: 7 } };
+  const un = { uH: { value: tex(hi) }, uHigh: { value: new THREE.Color() }, uSun: { value: new THREE.Color() }, uDir: { value: new THREE.Vector3() }, uLow: { value: new THREE.Color() }, uCam: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector3() }, uPow: { value: 1 }, uTime: { value: 0 }, uFar: { value: 7 } };
   const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .02, 40); S.add(new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: un, vertexShader: VERT, fragmentShader: FRAG, transparent: true })));
   const sg = new THREE.PlaneGeometry(60, 60); sg.rotateX(-Math.PI / 2); sg.translate(0, -.006, 0); const sea = new THREE.Mesh(sg, new THREE.ShaderMaterial({ uniforms: un, vertexShader: VERT, fragmentShader: SEA, transparent: true, depthWrite: false })); sea.renderOrder = -1; S.add(sea);
   const sun = new THREE.DirectionalLight(0xffffff, 2.4), hem = new THREE.HemisphereLight(0xdfefff, 0x6b5a44, 1.5); S.add(sun, hem);
